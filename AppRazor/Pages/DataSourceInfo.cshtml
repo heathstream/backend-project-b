@@ -1,0 +1,43 @@
+﻿@page
+@model DataSourceInfoModel
+@{
+    ViewData["Title"] = "Data overview";
+}
+<!-- Page web-api-info -->
+<div class="container px-4 py-4" id="webapi-info">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4 py-5">
+    <div class="col d-flex align-items-start">
+        <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#boombox"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Addresses</h3>
+        <p>@(Model.Info?.Db.NrSeededAddresses) seeded addresses</p>
+        <p>@(Model.Info?.Db.NrUnseededAddresses) unseeded addresses</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#album"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends</h3>
+        <p>@(Model.Info?.Db.NrSeededFriends) seeded friends</p>
+        <p>@(Model.Info?.Db.NrUnseededFriends) unseeded friends</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#artist"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Pets</h3>
+        <p>@(Model.Info?.Db.NrSeededPets) seeded pets</p>
+        <p>@(Model.Info?.Db.NrUnseededPets) unseeded pets</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#artist"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Quotes</h3>
+        <p>@(Model.Info?.Db.NrSeededQuotes) seeded quotes</p>
+        <p>@(Model.Info?.Db.NrUnseededQuotes) unseeded quotes</p>
+        </div>
+    </div>
+    </div>
+</div>
+
