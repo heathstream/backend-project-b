@@ -1,3 +1,9 @@
+using Configuration.Extensions;
+using Configuration.Options;
+using DbContext.Extensions;
+using DbRepos;
+using Encryption.Extensions;
+using Microsoft.Extensions.Options;
 using Services;
 using Services.Interfaces;
 
@@ -5,12 +11,27 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Configuration.AddSecrets(builder.Environment);
+
+builder.Services.AddEncryptions(builder.Configuration);
+builder.Services.AddDatabaseConnections(builder.Configuration);
+builder.Services.AddUserBasedDbContext();
+
+builder.Services.AddVersionInfo();
+builder.Services.AddEnvironmentInfo();
+
 builder.Services.AddScoped<IAddressesService, AddressesServiceDb>();
 builder.Services.AddScoped<IAdminService, AdminServiceDb>();
 builder.Services.AddScoped<IFriendsService, FriendsServiceDb>();
-builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IPetsService, PetsServiceDb>();
 builder.Services.AddScoped<IQuotesService, QuotesServiceDb>();
+
+builder.Services.AddScoped<AdminDbRepos>();
+builder.Services.AddScoped<AddressesDbRepos>();
+builder.Services.AddScoped<FriendsDbRepos>();
+builder.Services.AddScoped<PetsDbRepos>();
+builder.Services.AddScoped<QuotesDbRepos>();
 
 var app = builder.Build();
 
@@ -30,5 +51,11 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 app.MapRazorPages().WithStaticAssets();
+
+app.MapGet(
+    "/version",
+    (IOptions<VersionOptions> versionOptions) => Results.Json(versionOptions.Value)
+);
+app.MapGet("/home", () => Results.Redirect("/index.html"));
 
 app.Run();
