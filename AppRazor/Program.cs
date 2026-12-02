@@ -4,6 +4,7 @@ using DbContext.Extensions;
 using DbRepos;
 using Encryption.Extensions;
 using Microsoft.Extensions.Options;
+using Seido.Utilities.SeedGenerator;
 using Services;
 using Services.Interfaces;
 
@@ -32,6 +33,8 @@ builder.Services.AddScoped<AddressesDbRepos>();
 builder.Services.AddScoped<FriendsDbRepos>();
 builder.Services.AddScoped<PetsDbRepos>();
 builder.Services.AddScoped<QuotesDbRepos>();
+
+builder.Services.AddScoped<SeedGenerator>();
 
 var app = builder.Build();
 
