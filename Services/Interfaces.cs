@@ -1,5 +1,5 @@
-﻿using Models.Interfaces;
-using Models.DTO;
+﻿using Models.DTO;
+using Models.Interfaces;
 
 namespace Services.Interfaces;
 
@@ -8,12 +8,24 @@ public interface IAdminService
     public Task<ResponseItemDto<GstUsrInfoAllDto>> GuestInfoAsync();
     public Task<ResponseItemDto<GstUsrInfoAllDto>> SeedAsync(int nrOfItems);
     public Task<ResponseItemDto<GstUsrInfoAllDto>> RemoveSeedAsync(bool seeded);
-    public Task<ResponseItemDto<UsrInfoDto>> SeedUsersAsync(int nrOfUsers, int nrOfSuperUsers, int nrOfSysAdmin);
+    public Task<ResponseItemDto<UsrInfoDto>> SeedUsersAsync(
+        int nrOfUsers,
+        int nrOfSuperUsers,
+        int nrOfSysAdmin
+    );
 }
 
 public interface IFriendsService
 {
-    public Task<ResponsePageDto<IFriend>> ReadFriendsAsync(bool seeded, bool flat, string filter, int pageNumber, int pageSize);
+    public Task<ResponsePageDto<IFriend>> ReadFriendsAsync(
+        bool seeded,
+        bool flat,
+        string filter,
+        int pageNumber,
+        int pageSize,
+        string countryFilter = null,
+        string cityFilter = null
+    );
     public Task<ResponseItemDto<IFriend>> ReadFriendAsync(Guid id, bool flat);
     public Task<ResponseItemDto<IFriend>> DeleteFriendAsync(Guid id);
     public Task<ResponseItemDto<IFriend>> UpdateFriendAsync(FriendCuDto item);
@@ -22,7 +34,13 @@ public interface IFriendsService
 
 public interface IAddressesService
 {
-    public Task<ResponsePageDto<IAddress>> ReadAddressesAsync(bool seeded, bool flat, string filter, int pageNumber, int pageSize);
+    public Task<ResponsePageDto<IAddress>> ReadAddressesAsync(
+        bool seeded,
+        bool flat,
+        string filter,
+        int pageNumber,
+        int pageSize
+    );
     public Task<ResponseItemDto<IAddress>> ReadAddressAsync(Guid id, bool flat);
     public Task<ResponseItemDto<IAddress>> DeleteAddressAsync(Guid id);
     public Task<ResponseItemDto<IAddress>> UpdateAddressAsync(AddressCuDto item);
@@ -31,7 +49,13 @@ public interface IAddressesService
 
 public interface IPetsService
 {
-    public Task<ResponsePageDto<IPet>> ReadPetsAsync(bool seeded, bool flat, string filter, int pageNumber, int pageSize);
+    public Task<ResponsePageDto<IPet>> ReadPetsAsync(
+        bool seeded,
+        bool flat,
+        string filter,
+        int pageNumber,
+        int pageSize
+    );
     public Task<ResponseItemDto<IPet>> ReadPetAsync(Guid id, bool flat);
     public Task<ResponseItemDto<IPet>> DeletePetAsync(Guid id);
     public Task<ResponseItemDto<IPet>> UpdatePetAsync(PetCuDto item);
@@ -40,7 +64,13 @@ public interface IPetsService
 
 public interface IQuotesService
 {
-    public Task<ResponsePageDto<IQuote>> ReadQuotesAsync(bool seeded, bool flat, string filter, int pageNumber, int pageSize);
+    public Task<ResponsePageDto<IQuote>> ReadQuotesAsync(
+        bool seeded,
+        bool flat,
+        string filter,
+        int pageNumber,
+        int pageSize
+    );
     public Task<ResponseItemDto<IQuote>> ReadQuoteAsync(Guid id, bool flat);
     public Task<ResponseItemDto<IQuote>> DeleteQuoteAsync(Guid id);
     public Task<ResponseItemDto<IQuote>> UpdateQuoteAsync(QuoteCuDto item);

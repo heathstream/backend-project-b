@@ -1,11 +1,10 @@
-﻿using Microsoft.Extensions.Logging;
-using Microsoft.EntityFrameworkCore;
-using System.Data;
-
-using Models.Interfaces;
-using Models.DTO;
-using DbModels;
+﻿using System.Data;
 using DbContext;
+using DbModels;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using Models.DTO;
+using Models.Interfaces;
 
 namespace DbRepos;
 
@@ -27,7 +26,8 @@ public class FriendsDbRepos
         {
             //make sure the model is fully populated, try without include.
             //remove tracking for all read operations for performance and to avoid recursion/circular access
-            var query = _dbContext.Friends.AsNoTracking()
+            var query = _dbContext
+                .Friends.AsNoTracking()
                 .Include(i => i.AddressDbM)
                 .Include(i => i.PetsDbM)
                 .Include(i => i.QuotesDbM)
@@ -39,65 +39,67 @@ public class FriendsDbRepos
         {
             //Not fully populated, compare the SQL Statements generated
             //remove tracking for all read operations for performance and to avoid recursion/circular access
-            var query = _dbContext.Friends.AsNoTracking()
-                .Where(i => i.FriendId == id);
+            var query = _dbContext.Friends.AsNoTracking().Where(i => i.FriendId == id);
 
             item = await query.FirstOrDefaultAsync<IFriend>();
         }
-        
-        if (item == null) throw new ArgumentException($"Item {id} is not existing");
+
+        if (item == null)
+            throw new ArgumentException($"Item {id} is not existing");
         return new ResponseItemDto<IFriend>()
         {
 #if DEBUG
             ConnectionString = _dbContext.dbConnection,
 #endif
-            Item = item
+            Item = item,
         };
     }
 
-    public async Task<ResponsePageDto<IFriend>> ReadFriendsAsync(bool seeded, bool flat, string filter, int pageNumber, int pageSize)
+    public async Task<ResponsePageDto<IFriend>> ReadFriendsAsync(
+        bool seeded,
+        bool flat,
+        string filter,
+        int pageNumber,
+        int pageSize,
+        string countryFilter = null,
+        string cityFilter = null
+    )
     {
         filter ??= "";
-        IQueryable<FriendDbM> query;
-        if (flat)
+        countryFilter ??= "";
+        cityFilter ??= "";
+
+        var query = _dbContext.Friends.AsNoTracking();
+
+        if (!flat)
         {
-            query = _dbContext.Friends.AsNoTracking();
-        }
-        else
-        {
-            query = _dbContext.Friends.AsNoTracking()
+            query = query
                 .Include(i => i.AddressDbM)
                 .Include(i => i.PetsDbM)
                 .Include(i => i.QuotesDbM);
         }
+
+        query = query.Where(i =>
+            (i.Seeded == seeded)
+            && (i.FirstName.ToLower().Contains(filter) || i.LastName.ToLower().Contains(filter))
+            && i.AddressDbM.Country.Contains(countryFilter)
+            && i.AddressDbM.City.Contains(cityFilter)
+        );
 
         var ret = new ResponsePageDto<IFriend>()
         {
 #if DEBUG
             ConnectionString = _dbContext.dbConnection,
 #endif
-            DbItemsCount = await query
-
-            //Adding filter functionality
-            .Where(i => (i.Seeded == seeded) &&
-                        (i.FirstName.ToLower().Contains(filter) ||
-                            i.LastName.ToLower().Contains(filter))).CountAsync(),
+            DbItemsCount = await query.CountAsync(),
 
             PageItems = await query
-
-            //Adding filter functionality
-            .Where(i => (i.Seeded == seeded) &&
-                        (i.FirstName.ToLower().Contains(filter) ||
-                            i.LastName.ToLower().Contains(filter)))
-
-            //Adding paging
-            .Skip(pageNumber * pageSize)
-            .Take(pageSize)
-
-            .ToListAsync<IFriend>(),
+                .Skip(pageNumber * pageSize)
+                .Take(pageSize)
+                .ToListAsync<IFriend>(),
 
             PageNr = pageNumber,
-            PageSize = pageSize
+            PageSize = pageSize,
         };
         return ret;
     }
@@ -105,12 +107,12 @@ public class FriendsDbRepos
     public async Task<ResponseItemDto<IFriend>> DeleteFriendAsync(Guid id)
     {
         //Find the instance with matching id
-        var query1 = _dbContext.Friends
-            .Where(i => i.FriendId == id);
+        var query1 = _dbContext.Friends.Where(i => i.FriendId == id);
         var item = await query1.FirstOrDefaultAsync<FriendDbM>();
 
         //If the item does not exists
-        if (item == null) throw new ArgumentException($"Item {id} is not existing");
+        if (item == null)
+            throw new ArgumentException($"Item {id} is not existing");
 
         //delete in the database model
         _dbContext.Friends.Remove(item);
@@ -122,15 +124,14 @@ public class FriendsDbRepos
 #if DEBUG
             ConnectionString = _dbContext.dbConnection,
 #endif
-            Item = item
+            Item = item,
         };
     }
 
     public async Task<ResponseItemDto<IFriend>> UpdateFriendAsync(FriendCuDto itemDto)
     {
         //Find the instance with matching id and read the navigation properties.
-        var query1 = _dbContext.Friends
-            .Where(i => i.FriendId == itemDto.FriendId);
+        var query1 = _dbContext.Friends.Where(i => i.FriendId == itemDto.FriendId);
         var item = await query1
             .Include(i => i.AddressDbM)
             .Include(i => i.PetsDbM)
@@ -138,7 +139,8 @@ public class FriendsDbRepos
             .FirstOrDefaultAsync<FriendDbM>();
 
         //If the item does not exists
-        if (item == null) throw new ArgumentException($"Item {itemDto.FriendId} is not existing");
+        if (item == null)
+            throw new ArgumentException($"Item {itemDto.FriendId} is not existing");
 
         //transfer any changes from DTO to database objects
         //Update individual properties
@@ -160,7 +162,9 @@ public class FriendsDbRepos
     public async Task<ResponseItemDto<IFriend>> CreateFriendAsync(FriendCuDto itemDto)
     {
         if (itemDto.FriendId != null)
-            throw new ArgumentException($"{nameof(itemDto.FriendId)} must be null when creating a new object");
+            throw new ArgumentException(
+                $"{nameof(itemDto.FriendId)} must be null when creating a new object"
+            );
 
         //transfer any changes from DTO to database objects
         //Update individual properties Friend
@@ -179,13 +183,17 @@ public class FriendsDbRepos
         return await ReadFriendAsync(item.FriendId, false);
     }
 
-    //from all Guid relationships in _itemDtoSrc finds the corresponding object in the database and assigns it to _itemDst 
+    //from all Guid relationships in _itemDtoSrc finds the corresponding object in the database and assigns it to _itemDst
     //as navigation properties. Error is thrown if no object is found corresponing to an id.
     private async Task navProp_FriendCUdto_to_FriendDbM(FriendCuDto itemDtoSrc, FriendDbM itemDst)
     {
         //update AddressDbM from itemDto.AddressId
-        itemDst.AddressDbM = (itemDtoSrc.AddressId != null) ? await _dbContext.Addresses.FirstOrDefaultAsync(
-            a => (a.AddressId == itemDtoSrc.AddressId)) : null;
+        itemDst.AddressDbM =
+            (itemDtoSrc.AddressId != null)
+                ? await _dbContext.Addresses.FirstOrDefaultAsync(a =>
+                    (a.AddressId == itemDtoSrc.AddressId)
+                )
+                : null;
 
         //update PetsDbM from itemDto.PetsId list
         List<PetDbM> pets = null;
