@@ -11,15 +11,33 @@
 
     <p>A list of friends, filterable by country and/or city.</p>
 
-    <div class="row mb-1 text-center">
-        <div class="col-md-8 ">
-            <form class="d-flex mt-3 mt-lg-0" role="search" method="post">
+    <form class="d-flex mt-3 mt-lg-0" role="search" method="post">
+        <div class="row mb-1 text-start">
+            <div class="col-md-8 ">
                 <input asp-for="SearchFilter" class="form-control me-2" type="search" placeholder="Search friends..."
                        aria-label="Search">
                 <button asp-page-handler="Search" class="btn btn-outline-success" type="submit">Search</button>
-            </form>
+                <select class="form-select" asp-for="CountryFilter"
+                        onchange="this.form.requestSubmit(document.getElementById('btnCountryChanged'))">
+                    <option value="">All countries</option>
+                    @foreach (var country in @Model.ValidCountries)
+                    {
+                        <option value="@country">@country</option>
+                    }
+                </select>
+                <button id="btnCountryChanged" asp-page-handler="CountryChanged" type="submit" hidden></button>
+                <select class="form-select" asp-for="CityFilter"
+                        onchange="this.form.requestSubmit(document.getElementById('btnCityChanged'))">
+                    <option value="">All cities</option>
+                    @foreach (var city in @Model.ValidCities)
+                    {
+                        <option value="@city">@city</option>
+                    }
+                </select>
+                <button id="btnCityChanged" asp-page-handler="CityChanged" type="submit" hidden></button>
+            </div>
         </div>
-    </div>
+    </form>
 
     @foreach (var friend in Model.Friends)
     {
@@ -44,7 +62,8 @@
         <ul class="pagination">
             <li class="page-item">
                 <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@Model.PrevPageNr"
-                   asp-route-search="@Model.SearchFilter" aria-label="Previous">
+                   asp-route-search="@Model.SearchFilter" asp-route-country="@Model.CountryFilter"
+                   asp-route-city="@Model.CityFilter" aria-label="Previous">
                     <span aria-hidden="true">&laquo;</span>
                 </a>
             </li>
@@ -52,13 +71,15 @@
             {
                 <li class="page-item">
                     <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@i"
-                       asp-route-search="@Model.SearchFilter">@(i + 1)</a>
+                       asp-route-search="@Model.SearchFilter" asp-route-country="@Model.CountryFilter"
+                       asp-route-city="@Model.CityFilter">@(i + 1)</a>
                 </li>
 
             }
             <li class="page-item">
                 <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@Model.NextPageNr"
-                   asp-route-search="@Model.SearchFilter" aria-label="Next">
+                   asp-route-search="@Model.SearchFilter" asp-route-country="@Model.CountryFilter"
+                   asp-route-city="@Model.CityFilter" aria-label="Next">
                     <span aria-hidden="true">&raquo;</span>
                 </a>
             </li>
