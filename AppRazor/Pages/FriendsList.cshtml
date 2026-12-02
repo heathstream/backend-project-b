@@ -3,17 +3,35 @@
 @{
     ViewData["Title"] = "Friends List";
 }
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [IgnoreAntiforgeryToken]
 
 <div class="container px-4 py-4" id="friends-list">
     <h2 class="pb-2 border-bottom">Friends</h2>
 
     <p>A list of friends, filterable by country and/or city.</p>
 
+    <div class="row mb-1 text-center">
+        <div class="col-md-8 ">
+            <form class="d-flex mt-3 mt-lg-0" role="search" method="post">
+                <input asp-for="SearchFilter" class="form-control me-2" type="search" placeholder="Search friends..."
+                       aria-label="Search">
+                <button asp-page-handler="Search" class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
     @foreach (var friend in Model.Friends)
     {
         <div class="row mb-2 text-center">
-            <div class="col-md-10 themed-grid-col">
+            <div class="col-md-4 themed-grid-col">
                 @friend.FirstName @friend.LastName
+            </div>
+            <div class="col-md-3 themed-grid-col">
+                @friend.Address?.City
+            </div>
+            <div class="col-md-3 themed-grid-col">
+                @friend.Address?.Country
             </div>
             <div class="col-md-2 themed-grid-col">
                 <a asp-page="/FriendDetails" asp-route-id=@friend.FriendId class="btn btn-success btn-sm"
@@ -26,19 +44,21 @@
         <ul class="pagination">
             <li class="page-item">
                 <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@Model.PrevPageNr"
-                   aria-label="Previous">
+                   asp-route-search="@Model.SearchFilter" aria-label="Previous">
                     <span aria-hidden="true">&laquo;</span>
                 </a>
             </li>
             @for (int i = 0; i < Model.PresentPages; i++)
             {
                 <li class="page-item">
-                    <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@i">@(i + 1)</a>
+                    <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@i"
+                       asp-route-search="@Model.SearchFilter">@(i + 1)</a>
                 </li>
 
             }
             <li class="page-item">
-                <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@Model.NextPageNr" aria-label="Next">
+                <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@Model.NextPageNr"
+                   asp-route-search="@Model.SearchFilter" aria-label="Next">
                     <span aria-hidden="true">&raquo;</span>
                 </a>
             </li>

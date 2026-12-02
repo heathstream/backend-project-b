@@ -7,7 +7,7 @@ namespace AppRazor.Pages
 {
     public class DataSourceInfoModel : PageModel
     {
-        public GstUsrInfoAllDto? Info { get; set; }
+        public GstUsrInfoAllDto Info { get; set; }
 
         readonly ILogger<DataSourceInfoModel> _logger;
         readonly IAdminService _service;

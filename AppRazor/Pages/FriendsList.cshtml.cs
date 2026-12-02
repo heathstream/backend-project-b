@@ -18,17 +18,32 @@ namespace AppRazor.Pages
         public int NextPageNr { get; set; } = 0;
         public int PresentPages { get; set; } = 0;
 
-        public async Task<IActionResult> OnGet(string pageNumber)
-        {
-            if (int.TryParse(pageNumber, out int number))
-            {
-                ThisPageNr = number;
-            }
+        [BindProperty]
+        public string SearchFilter { get; set; }
 
+        public async Task<IActionResult> OnGet(string pageNumber, string search)
+        {
+            ThisPageNr = int.TryParse(pageNumber, out int number) ? number : ThisPageNr;
+            SearchFilter = search;
+
+            await LoadFriends();
+            return Page();
+        }
+
+        public async Task<IActionResult> OnPostSearch()
+        {
+            ThisPageNr = 0;
+
+            await LoadFriends();
+            return Page();
+        }
+
+        async Task LoadFriends()
+        {
             var response = await _friendsService.ReadFriendsAsync(
                 true,
                 false,
-                null,
+                SearchFilter?.Trim().ToLower(),
                 ThisPageNr,
                 PageSize
             );
@@ -38,8 +53,6 @@ namespace AppRazor.Pages
             PrevPageNr = Math.Max(0, ThisPageNr - 1);
             NextPageNr = Math.Min(NrOfPages - 1, ThisPageNr + 1);
             PresentPages = Math.Min(3, NrOfPages);
-
-            return Page();
         }
 
         public FriendsListModel(IFriendsService friendsService)
