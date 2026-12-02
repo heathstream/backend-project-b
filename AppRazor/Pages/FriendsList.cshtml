@@ -1,0 +1,49 @@
+﻿@page
+@model AppRazor.Pages.FriendsListModel
+@{
+    ViewData["Title"] = "Friends List";
+}
+
+<div class="container px-4 py-4" id="friends-list">
+    <h2 class="pb-2 border-bottom">Friends</h2>
+
+    <p>A list of friends, filterable by country and/or city.</p>
+
+    @foreach (var friend in Model.Friends)
+    {
+        <div class="row mb-2 text-center">
+            <div class="col-md-10 themed-grid-col">
+                @friend.FirstName @friend.LastName
+            </div>
+            <div class="col-md-2 themed-grid-col">
+                <a asp-page="/FriendDetails" asp-route-id=@friend.FriendId class="btn btn-success btn-sm"
+                   type="button">Details</a>
+            </div>
+        </div>
+    }
+
+    <nav aria-label="Pagination">
+        <ul class="pagination">
+            <li class="page-item">
+                <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@Model.PrevPageNr"
+                   aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            @for (int i = 0; i < Model.PresentPages; i++)
+            {
+                <li class="page-item">
+                    <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@i">@(i + 1)</a>
+                </li>
+
+            }
+            <li class="page-item">
+                <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@Model.NextPageNr" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+</div>
+      
