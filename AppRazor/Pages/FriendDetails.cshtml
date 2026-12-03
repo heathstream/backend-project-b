@@ -1,0 +1,113 @@
+﻿@page
+@model FriendDetailsModel
+@{
+    ViewData["Title"] = "Friend Details";
+}
+
+<div class="container px-4 py-4" id="friend-details">
+    <h2 class="pb-2 border-bottom">
+        Friend Details
+        <a asp-page="/EditGroup" asp-route-id="@Model.Friend.FriendId">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1em" height="1em">
+                <use xlink:href="#edit" />
+            </svg>
+        </a>
+    </h2>
+    <form class="needs-validation" novalidate>
+        <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+            <div class="col-md-7 col-lg-10">
+
+                <div class="row g-3">
+                    <div class="col-sm-4">
+                        <label for="firstName" class="form-label">First Name</label>
+                        <input type="text" class="form-control" id="firstName" value="@Model.Friend.FirstName" readonly>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label for="lastName" class="form-label">Last Name</label>
+                        <input type="text" class="form-control" id="lastName" value="@Model.Friend.LastName" readonly>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="text" class="form-control" id="email" value="@(Model.Friend.Email ?? "N/A")"
+                               readonly>
+                    </div>
+                </div>
+
+                <h3 class="pb-2 mt-5">Address</h3>
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label for="streetAddress" class="form-label">Street address</label>
+                        <input type="text" class="form-control" id="streetAddress"
+                               value="@(Model.Friend.Address?.StreetAddress ?? "N/A")" readonly>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="zipCode" class="form-label">Zip code</label>
+                        <input type="text" class="form-control" id="zipCode"
+                               value="@(Model.Friend.Address?.ZipCode.ToString() ?? "N/A")" readonly>
+                    </div>
+                </div>
+                <div class="row g-3 mt-1">
+                    <div class="col-sm-6">
+                        <label for="city" class="form-label">City</label>
+                        <input type="text" class="form-control" id="city"
+                               value="@(Model.Friend.Address?.City ?? " N/A")" readonly>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="country" class="form-label">Country</label>
+                        <input type="text" class="form-control" id="country"
+                               value="@(Model.Friend.Address?.Country ?? "N/A")" readonly>
+                    </div>
+                </div>
+
+                <div class="row g-1">
+                    <h3 class="pb-2 mt-5">Pets</h3>
+
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-4 themed-grid-head-col">Name</div>
+                        <div class="col-md-3 themed-grid-head-col">Kind</div>
+                        <div class="col-md-3 themed-grid-head-col">Mood</div>
+                        <div class="col-md-2 themed-grid-head-col" />
+                    </div>
+                    @foreach (var item in Model.Friend.Pets)
+                    {
+                        <div class="row mb-2 text-start">
+                            <div class="col-md-4 themed-grid-col">@item.Name</div>
+                            <div class="col-md-3 themed-grid-col">@item.Kind</div>
+                            <div class="col-md-3 themed-grid-col">@item.Mood</div>
+                            <div class="col-md-2 themed-grid-col">
+                                <a asp-page="/PetEdit" asp-route-id=@item.PetId class="btn btn-success btn-sm"
+                                   type="button">Edit</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="row g-1">
+                    <h3 class="pb-2 mt-5">Quotes</h3>
+
+                    <div class="row mb-2 text-center ">
+                        <div class="col-md-7 themed-grid-head-col">Quote</div>
+                        <div class="col-md-3 themed-grid-head-col">Author</div>
+                        <div class="col-md-2 themed-grid-head-col" />
+                    </div>
+                    @foreach (var item in Model.Friend.Quotes)
+                    {
+                        <div class="row mb-2 text-start">
+                            <div class="col-md-7 themed-grid-col">@item.QuoteText</div>
+                            <div class="col-md-3 themed-grid-col">@item.Author</div>
+                            <div class="col-md-2 themed-grid-col">
+                                <a asp-page="/QuoteEdit" asp-route-id=@item.QuoteId class="btn btn-success btn-sm"
+                                   type="button">Edit</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </form>
+</div>
+

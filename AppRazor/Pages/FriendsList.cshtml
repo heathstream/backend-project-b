@@ -13,10 +13,14 @@
 
     <form class="d-flex mt-3 mt-lg-0" role="search" method="post">
         <div class="row mb-1 text-start">
-            <div class="col-md-8 ">
+            <div class="col-md-4 ">
                 <input asp-for="SearchFilter" class="form-control me-2" type="search" placeholder="Search friends..."
                        aria-label="Search">
+            </div>
+            <div class="col-md-2 ">
                 <button asp-page-handler="Search" class="btn btn-outline-success" type="submit">Search</button>
+            </div>
+            <div class="col-md-3 ">
                 <select class="form-select" asp-for="CountryFilter"
                         onchange="this.form.requestSubmit(document.getElementById('btnCountryChanged'))">
                     <option value="">All countries</option>
@@ -26,6 +30,8 @@
                     }
                 </select>
                 <button id="btnCountryChanged" asp-page-handler="CountryChanged" type="submit" hidden></button>
+            </div>
+            <div class="col-md-3 ">
                 <select class="form-select" asp-for="CityFilter"
                         onchange="this.form.requestSubmit(document.getElementById('btnCityChanged'))">
                     <option value="">All cities</option>
