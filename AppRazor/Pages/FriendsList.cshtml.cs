@@ -61,7 +61,7 @@ namespace AppRazor.Pages
         public async Task<IActionResult> OnPostCountryChanged()
         {
             CityFilter = null;
-            ModelState.Remove(nameof(CountryFilter));
+            ModelState.Remove(nameof(CityFilter));
 
             LoadCitiesAndCountries();
             await LoadFriends();

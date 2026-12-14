@@ -43,5 +43,3 @@ public class GstUsrInfoAllDto
     public List<GstUsrInfoPetsDto> Pets { get; set; } = null;
     public List<GstUsrInfoQuotesDto> Quotes { get; set; } = null;
 }
-
-

@@ -39,7 +39,7 @@ namespace AppRazor.Pages
                 }
                 await _adminService.SeedAsync(NrOfItemsToSeed);
 
-                return RedirectToPage("/DataSourceInfo");
+                return RedirectToPage("/Overview");
             }
 
             await LoadGuestInfoAsync();

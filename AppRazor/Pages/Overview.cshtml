@@ -1,0 +1,92 @@
+﻿@page
+@model OverviewModel
+@{
+    ViewData["Title"] = "Data overview";
+}
+
+<div class="container px-4 py-4" id="webapi-info">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4 py-5">
+        <div class="col d-flex align-items-start">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
+                <use xlink:href="#boombox" />
+            </svg>
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Addresses</h3>
+                <p>@(Model.Info?.Db.NrSeededAddresses) seeded addresses</p>
+                <p>@(Model.Info?.Db.NrUnseededAddresses) unseeded addresses</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
+                <use xlink:href="#album" />
+            </svg>
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends</h3>
+                <p>@(Model.Info?.Db.NrSeededFriends) seeded friends</p>
+                <p>@(Model.Info?.Db.NrUnseededFriends) unseeded friends</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
+                <use xlink:href="#artist" />
+            </svg>
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Pets</h3>
+                <p>@(Model.Info?.Db.NrSeededPets) seeded pets</p>
+                <p>@(Model.Info?.Db.NrUnseededPets) unseeded pets</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
+                <use xlink:href="#artist" />
+            </svg>
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Quotes</h3>
+                <p>@(Model.Info?.Db.NrSeededQuotes) seeded quotes</p>
+                <p>@(Model.Info?.Db.NrUnseededQuotes) unseeded quotes</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-1 text-start">
+        <div class="col">
+            <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends by country/city:</h3>
+            <ul>
+                @foreach (var country in @Model.Info.Friends.GroupBy(f => f.Country))
+                {
+                    <li>
+                        <p class="fs-5 fw-bold mt-3">@(country.Key ?? "All countries")</p>
+                        <ul>
+                            @foreach (var dto in @country)
+                            {
+                                <li>
+                                    <span class="fw-bold">@(dto.City ?? "All cities")</span> - @dto.NrFriends friends
+                                </li>
+                            }
+                        </ul>
+                    </li>
+                }
+            </ul>
+        </div>
+        <div class="col">
+            <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Pets by country/city:</h3>
+            <ul>
+                @foreach (var country in @Model.Info.Pets.GroupBy(f => f.Country))
+                {
+                    <li>
+                        <p class="fs-5 fw-bold mt-3">@(country.Key ?? "All countries")</p>
+                        <ul>
+                            @foreach (var dto in @country)
+                            {
+                                <li>
+                                    <span class="fw-bold">@(dto.City ?? "All cities")</span> - @dto.NrPets pets
+                                </li>
+                            }
+                        </ul>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
+

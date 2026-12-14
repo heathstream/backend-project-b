@@ -5,14 +5,14 @@ using Services.Interfaces;
 
 namespace AppRazor.Pages
 {
-    public class DataSourceInfoModel : PageModel
+    public class OverviewModel : PageModel
     {
         public GstUsrInfoAllDto Info { get; set; }
 
-        readonly ILogger<DataSourceInfoModel> _logger;
+        readonly ILogger<OverviewModel> _logger;
         readonly IAdminService _service;
 
-        public DataSourceInfoModel(ILogger<DataSourceInfoModel> logger, IAdminService service)
+        public OverviewModel(ILogger<OverviewModel> logger, IAdminService service)
         {
             _logger = logger;
             _service = service;
