@@ -1,3 +1,4 @@
+using AppRazor.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Models.Interfaces;
@@ -10,13 +11,24 @@ namespace AppRazor.Pages
     {
         readonly IFriendsService _friendsService;
 
-        public List<IFriend> Friends { get; set; } = new();
+        [BindProperty]
+        public List<FriendIM> FriendIMs { get; set; } = new();
 
+        [BindProperty]
         public int NrOfPages { get; set; }
+
         public int PageSize { get; } = 10;
+
+        [BindProperty]
         public int ThisPageNr { get; set; } = 0;
+
+        [BindProperty]
         public int PrevPageNr { get; set; } = 0;
+
+        [BindProperty]
         public int NextPageNr { get; set; } = 0;
+
+        [BindProperty]
         public int PresentPages { get; set; } = 0;
 
         [BindProperty]
@@ -26,10 +38,16 @@ namespace AppRazor.Pages
 
         [BindProperty]
         public string CountryFilter { get; set; }
+
+        [BindProperty]
+        public string AppliedCountryFilter { get; set; }
         public List<string> ValidCountries = new();
 
         [BindProperty]
         public string CityFilter { get; set; }
+
+        [BindProperty]
+        public string AppliedCityFilter { get; set; }
         public List<string> ValidCities = new();
 
         public async Task<IActionResult> OnGet(
@@ -41,39 +59,44 @@ namespace AppRazor.Pages
         {
             ThisPageNr = int.TryParse(pageNumber, out int number) ? number : ThisPageNr;
             SearchFilter = search;
-            CountryFilter = country;
-            CityFilter = city;
 
             LoadCitiesAndCountries();
+            AppliedCountryFilter = CountryFilter = country;
+            AppliedCityFilter = CityFilter = city;
+
             await LoadFriends();
             return Page();
         }
 
         public async Task<IActionResult> OnPostSearch()
         {
+            ModelState.Clear();
             ThisPageNr = 0;
 
             LoadCitiesAndCountries();
+            AppliedCityFilter = CityFilter;
+            AppliedCountryFilter = CountryFilter;
+
             await LoadFriends();
             return Page();
         }
 
-        public async Task<IActionResult> OnPostCountryChanged()
+        public IActionResult OnPostCountryChanged()
         {
             CityFilter = null;
             ModelState.Remove(nameof(CityFilter));
 
             LoadCitiesAndCountries();
-            await LoadFriends();
+
             return Page();
         }
 
-        public async Task<IActionResult> OnPostCityChanged()
+        public IActionResult OnPostCityChanged()
         {
             ModelState.Remove(nameof(CountryFilter));
 
             LoadCitiesAndCountries();
-            await LoadFriends();
+
             return Page();
         }
 
@@ -85,11 +108,11 @@ namespace AppRazor.Pages
                 SearchFilter?.Trim().ToLower(),
                 ThisPageNr,
                 PageSize,
-                CountryFilter,
-                CityFilter
+                AppliedCountryFilter,
+                AppliedCityFilter
             );
 
-            Friends = response.PageItems;
+            FriendIMs = response.PageItems.Select(f => new FriendIM(f)).ToList();
             NrOfPages = (int)Math.Ceiling((double)response.DbItemsCount / PageSize);
             PrevPageNr = Math.Max(0, ThisPageNr - 1);
             NextPageNr = Math.Min(NrOfPages - 1, ThisPageNr + 1);
@@ -126,6 +149,65 @@ namespace AppRazor.Pages
         {
             _friendsService = friendsService;
             AllCitiesByCountry = seeder.AllCitiesByCountry;
+        }
+    }
+}
+
+namespace AppRazor.Models
+{
+    public class FriendIM
+    {
+        public Guid FriendId { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string City { get; set; }
+        public string Country { get; set; }
+
+        public FriendIM() { }
+
+        public FriendIM(IFriend f)
+        {
+            FriendId = f.FriendId;
+            FirstName = f.FirstName;
+            LastName = f.LastName;
+            City = f.Address?.City;
+            Country = f.Address?.Country;
+        }
+
+        public IFriend UpdateModel(IFriend model)
+        {
+            model.FirstName = FirstName;
+            model.LastName = LastName;
+            return model;
+        }
+    }
+
+    public class AddressIM
+    {
+        public Guid AddressId { get; set; }
+        public string StreetAddress { get; set; }
+        public int ZipCode { get; set; }
+        public string City { get; set; }
+        public string Country { get; set; }
+
+        public AddressIM() { }
+
+        public AddressIM(IAddress a)
+        {
+            AddressId = a.AddressId;
+            StreetAddress = a.StreetAddress;
+            ZipCode = a.ZipCode;
+            City = a.City;
+            Country = a.Country;
+        }
+
+        public IAddress UpdateModel(IAddress model)
+        {
+            model.StreetAddress = StreetAddress;
+            model.ZipCode = ZipCode;
+            model.City = City;
+            model.Country = Country;
+            return model;
         }
     }
 }

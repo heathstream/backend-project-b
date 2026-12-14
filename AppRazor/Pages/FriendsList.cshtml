@@ -11,65 +11,84 @@
 
     <p>A list of friends, filterable by country and/or city.</p>
 
-    <form class="d-flex mt-3 mt-lg-0" role="search" method="post">
-        <div class="row mb-1 text-start">
-            <div class="col-md-4 ">
-                <input asp-for="SearchFilter" class="form-control me-2" type="search" placeholder="Search friends..."
-                       aria-label="Search">
-            </div>
-            <div class="col-md-2 ">
-                <button asp-page-handler="Search" class="btn btn-outline-success" type="submit">Search</button>
-            </div>
-            <div class="col-md-3 ">
-                <select class="form-select" asp-for="CountryFilter"
-                        onchange="this.form.requestSubmit(document.getElementById('btnCountryChanged'))">
-                    <option value="">All countries</option>
-                    @foreach (var country in @Model.ValidCountries)
-                    {
-                        <option value="@country">@country</option>
-                    }
-                </select>
-                <button id="btnCountryChanged" asp-page-handler="CountryChanged" type="submit" hidden></button>
-            </div>
-            <div class="col-md-3 ">
-                <select class="form-select" asp-for="CityFilter"
-                        onchange="this.form.requestSubmit(document.getElementById('btnCityChanged'))">
-                    <option value="">All cities</option>
-                    @foreach (var city in @Model.ValidCities)
-                    {
-                        <option value="@city">@city</option>
-                    }
-                </select>
-                <button id="btnCityChanged" asp-page-handler="CityChanged" type="submit" hidden></button>
-            </div>
-        </div>
-    </form>
+    <form role="search" method="post">
+        
+        <input type="hidden" asp-for="NrOfPages" />
+        <input type="hidden" asp-for="ThisPageNr" />
+        <input type="hidden" asp-for="PrevPageNr" />
+        <input type="hidden" asp-for="NextPageNr" />
+        <input type="hidden" asp-for="PresentPages" />
 
-    @foreach (var friend in Model.Friends)
-    {
-        <div class="row mb-2 text-center">
-            <div class="col-md-4 themed-grid-col">
-                @friend.FirstName @friend.LastName
-            </div>
-            <div class="col-md-3 themed-grid-col">
-                @friend.Address?.City
-            </div>
-            <div class="col-md-3 themed-grid-col">
-                @friend.Address?.Country
-            </div>
-            <div class="col-md-2 themed-grid-col">
-                <a asp-page="/FriendDetails" asp-route-id=@friend.FriendId class="btn btn-success btn-sm"
-                   type="button">Details</a>
+        <input type="hidden" asp-for="AppliedCountryFilter" />
+        <input type="hidden" asp-for="AppliedCityFilter" />
+        <div class="d-flex mt-3 mt-lg-0">
+
+            <div class="row mb-1 text-start">
+                <div class="col-md-4 ">
+                    <input asp-for="SearchFilter" class="form-control me-2" type="search"
+                           placeholder="Search friends..." aria-label="Search">
+                </div>
+                <div class="col-md-2 ">
+                    <button asp-page-handler="Search" class="btn btn-outline-success" type="submit">Search</button>
+                </div>
+                <div class="col-md-3 ">
+                    <select class="form-select" asp-for="CountryFilter"
+                            onchange="this.form.requestSubmit(document.getElementById('btnCountryChanged'))">
+                        <option value="">All countries</option>
+                        @foreach (var country in @Model.ValidCountries)
+                        {
+                            <option value="@country">@country</option>
+                        }
+                    </select>
+                    <button id="btnCountryChanged" asp-page-handler="CountryChanged" type="submit" hidden></button>
+                </div>
+                <div class="col-md-3 ">
+                    <select class="form-select" asp-for="CityFilter"
+                            onchange="this.form.requestSubmit(document.getElementById('btnCityChanged'))">
+                        <option value="">All cities</option>
+                        @foreach (var city in @Model.ValidCities)
+                        {
+                            <option value="@city">@city</option>
+                        }
+                    </select>
+                    <button id="btnCityChanged" asp-page-handler="CityChanged" type="submit" hidden></button>
+                </div>
             </div>
         </div>
-    }
+
+        @for (int i = 0; i < Model.FriendIMs.Count; i++)
+        {
+            <input type="hidden" asp-for="FriendIMs[i].FriendId" />
+            <input type="hidden" asp-for="FriendIMs[i].FirstName" />
+            <input type="hidden" asp-for="FriendIMs[i].LastName" />
+            <input type="hidden" asp-for="FriendIMs[i].City" />
+            <input type="hidden" asp-for="FriendIMs[i].Country" />
+
+            <div class="row mb-2 text-center">
+                <div class="col-md-4 themed-grid-col">
+                    @Model.FriendIMs[i].FirstName @Model.FriendIMs[i].LastName
+                </div>
+                <div class="col-md-3 themed-grid-col">
+                    @Model.FriendIMs[i].City
+                </div>
+                <div class="col-md-3 themed-grid-col">
+                    @Model.FriendIMs[i].Country
+                </div>
+                <div class="col-md-2 themed-grid-col">
+                    <a asp-page="/FriendDetails" asp-route-id=@Model.FriendIMs[i].FriendId class="btn btn-success btn-sm"
+                       type="button">Details</a>
+                </div>
+            </div>
+        }
+    
+    </form>
 
     <nav aria-label="Pagination">
         <ul class="pagination">
             <li class="page-item">
                 <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@Model.PrevPageNr"
-                   asp-route-search="@Model.SearchFilter" asp-route-country="@Model.CountryFilter"
-                   asp-route-city="@Model.CityFilter" aria-label="Previous">
+                   asp-route-search="@Model.SearchFilter" asp-route-country="@Model.AppliedCountryFilter"
+                   asp-route-city="@Model.AppliedCityFilter" aria-label="Previous">
                     <span aria-hidden="true">&laquo;</span>
                 </a>
             </li>
@@ -77,15 +96,15 @@
             {
                 <li class="page-item">
                     <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@i"
-                       asp-route-search="@Model.SearchFilter" asp-route-country="@Model.CountryFilter"
-                       asp-route-city="@Model.CityFilter">@(i + 1)</a>
+                       asp-route-search="@Model.SearchFilter" asp-route-country="@Model.AppliedCountryFilter"
+                       asp-route-city="@Model.AppliedCityFilter">@(i + 1)</a>
                 </li>
 
             }
             <li class="page-item">
                 <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@Model.NextPageNr"
-                   asp-route-search="@Model.SearchFilter" asp-route-country="@Model.CountryFilter"
-                   asp-route-city="@Model.CityFilter" aria-label="Next">
+                   asp-route-search="@Model.SearchFilter" asp-route-country="@Model.AppliedCountryFilter"
+                   asp-route-city="@Model.AppliedCityFilter" aria-label="Next">
                     <span aria-hidden="true">&raquo;</span>
                 </a>
             </li>
