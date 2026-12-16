@@ -1,12 +1,16 @@
+using System.ComponentModel.DataAnnotations;
 using Models.Interfaces;
 
 namespace AppRazor.Models;
 
 public class QuoteIM
 {
-    public StatusIM StatusIM { get; set; }
     public Guid QuoteId { get; set; }
+
+    [Required(ErrorMessage = "A quote must have an author.")]
     public string Author { get; set; }
+
+    [Required(ErrorMessage = "A quote must have text.")]
     public string QuoteText { get; set; }
 
     public QuoteIM() { }

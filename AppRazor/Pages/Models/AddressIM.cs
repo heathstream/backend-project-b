@@ -1,14 +1,22 @@
+using System.ComponentModel.DataAnnotations;
 using Models.Interfaces;
 
 namespace AppRazor.Models;
 
 public class AddressIM
 {
-    public StatusIM StatusIM { get; set; }
     public Guid AddressId { get; set; }
+
+    [Required(ErrorMessage = "An address must have a street address.")]
     public string StreetAddress { get; set; }
+
+    [Required(ErrorMessage = "An address must have a zip code.")]
     public int ZipCode { get; set; }
+
+    [Required(ErrorMessage = "An address must have a city.")]
     public string City { get; set; }
+
+    [Required(ErrorMessage = "An address must have a country.")]
     public string Country { get; set; }
 
     public AddressIM() { }
