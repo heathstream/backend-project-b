@@ -1,9 +1,10 @@
 using System.ComponentModel.DataAnnotations;
+using Models.DTO;
 using Models.Interfaces;
 
 namespace AppRazor.Models;
 
-public class QuoteIM
+public class QuoteIM : InputModel
 {
     public Guid QuoteId { get; set; }
 
@@ -12,6 +13,9 @@ public class QuoteIM
 
     [Required(ErrorMessage = "A quote must have text.")]
     public string QuoteText { get; set; }
+
+    public string EditedAuthor { get; set; }
+    public string EditedQuoteText { get; set; }
 
     public QuoteIM() { }
 
@@ -28,4 +32,12 @@ public class QuoteIM
         model.QuoteText = QuoteText;
         return model;
     }
+
+    public QuoteCuDto CreateCuDto() =>
+        new QuoteCuDto()
+        {
+            QuoteId = null,
+            Author = Author,
+            Quote = QuoteText,
+        };
 }

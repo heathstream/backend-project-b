@@ -7,7 +7,7 @@
 <div class="container px-4 py-4" id="friend-details">
     <h2 class="pb-2 border-bottom">
         Friend Details
-        <a asp-page="/EditGroup" asp-route-id="@Model.Friend.FriendId">
+        <a asp-page="/FriendEdit" asp-route-id="@Model.Friend.FriendId">
             <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1em" height="1em">
                 <use xlink:href="#edit" />
             </svg>
@@ -78,8 +78,6 @@
                             <div class="col-md-3 themed-grid-col">@item.Kind</div>
                             <div class="col-md-3 themed-grid-col">@item.Mood</div>
                             <div class="col-md-2 themed-grid-col">
-                                <a asp-page="/PetEdit" asp-route-id=@item.PetId class="btn btn-success btn-sm"
-                                   type="button">Edit</a>
                             </div>
                         </div>
                     }
@@ -99,8 +97,6 @@
                             <div class="col-md-7 themed-grid-col">@item.QuoteText</div>
                             <div class="col-md-3 themed-grid-col">@item.Author</div>
                             <div class="col-md-2 themed-grid-col">
-                                <a asp-page="/QuoteEdit" asp-route-id=@item.QuoteId class="btn btn-success btn-sm"
-                                   type="button">Edit</a>
                             </div>
                         </div>
                     }

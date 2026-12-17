@@ -1,9 +1,10 @@
 using System.ComponentModel.DataAnnotations;
+using Models.DTO;
 using Models.Interfaces;
 
 namespace AppRazor.Models;
 
-public class AddressIM
+public class AddressIM : InputModel
 {
     public Guid AddressId { get; set; }
 
@@ -18,6 +19,11 @@ public class AddressIM
 
     [Required(ErrorMessage = "An address must have a country.")]
     public string Country { get; set; }
+
+    public string EditedStreetAddress { get; set; }
+    public int EditedZipCode { get; set; }
+    public string EditedCity { get; set; }
+    public string EditedCountry { get; set; }
 
     public AddressIM() { }
 
@@ -38,4 +44,14 @@ public class AddressIM
         model.Country = Country;
         return model;
     }
+
+    public AddressCuDto CreateCuDto() =>
+        new AddressCuDto()
+        {
+            AddressId = null,
+            StreetAddress = StreetAddress,
+            ZipCode = ZipCode,
+            City = City,
+            Country = Country,
+        };
 }

@@ -58,21 +58,21 @@
 
         @for (int i = 0; i < Model.FriendIMs.Count; i++)
         {
-            <input type="hidden" asp-for="FriendIMs[i].FriendId" />
-            <input type="hidden" asp-for="FriendIMs[i].FirstName" />
-            <input type="hidden" asp-for="FriendIMs[i].LastName" />
-            <input type="hidden" asp-for="FriendIMs[i].City" />
-            <input type="hidden" asp-for="FriendIMs[i].Country" />
+            <input type="hidden" asp-for="@Model.FriendIMs[i].FriendId" />
+            <input type="hidden" asp-for="@Model.FriendIMs[i].FirstName" />
+            <input type="hidden" asp-for="@Model.FriendIMs[i].LastName" />
+            <input type="hidden" asp-for="@Model.FriendIMs[i].Address.City" />
+            <input type="hidden" asp-for="@Model.FriendIMs[i].Address.Country" />
 
             <div class="row mb-2 text-center">
                 <div class="col-md-4 themed-grid-col">
                     @Model.FriendIMs[i].FirstName @Model.FriendIMs[i].LastName
                 </div>
                 <div class="col-md-3 themed-grid-col">
-                    @Model.FriendIMs[i].City
+                    @Model.FriendIMs[i].Address?.City
                 </div>
                 <div class="col-md-3 themed-grid-col">
-                    @Model.FriendIMs[i].Country
+                    @Model.FriendIMs[i].Address?.Country
                 </div>
                 <div class="col-md-2 themed-grid-col">
                     <a asp-page="/FriendDetails" asp-route-id=@Model.FriendIMs[i].FriendId class="btn btn-success btn-sm"

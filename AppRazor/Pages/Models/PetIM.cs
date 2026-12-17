@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Models.DTO;
 using Models.Interfaces;
 
 namespace AppRazor.Models;
@@ -15,6 +16,10 @@ public class PetIM : InputModel
 
     [Required(ErrorMessage = "A pet must be a kind of animal.")]
     public AnimalKind? Kind { get; set; }
+
+    public string EditedName { get; set; }
+    public AnimalMood? EditedMood { get; set; }
+    public AnimalKind? EditedKind { get; set; }
 
     public PetIM() { }
 
@@ -33,4 +38,13 @@ public class PetIM : InputModel
         model.Kind = Kind.Value;
         return model;
     }
+
+    public PetCuDto CreateCuDto() =>
+        new PetCuDto()
+        {
+            PetId = null,
+            Name = Name,
+            Mood = Mood.Value,
+            Kind = Kind.Value,
+        };
 }
