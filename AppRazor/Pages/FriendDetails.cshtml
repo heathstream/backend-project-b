@@ -19,19 +19,18 @@
 
                 <div class="row g-3">
                     <div class="col-sm-4">
-                        <label for="firstName" class="form-label">First Name</label>
-                        <input type="text" class="form-control" id="firstName" value="@Model.Friend.FirstName" readonly>
+                        <span class="row">First Name</span>
+                        <span class="row">@Model.Friend.FirstName</span>
                     </div>
 
                     <div class="col-sm-4">
-                        <label for="lastName" class="form-label">Last Name</label>
-                        <input type="text" class="form-control" id="lastName" value="@Model.Friend.LastName" readonly>
+                        <span class="row">Last Name</span>
+                        <span class="row">@Model.Friend.LastName</span>
                     </div>
 
                     <div class="col-sm-4">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="text" class="form-control" id="email" value="@(Model.Friend.Email ?? "N/A")"
-                               readonly>
+                        <span class="row">Email</span>
+                        <span class="row">@(Model.Friend.Email ?? "N/A")</span>
                     </div>
                 </div>
 
@@ -39,26 +38,22 @@
 
                 <div class="row g-3">
                     <div class="col-sm-6">
-                        <label for="streetAddress" class="form-label">Street address</label>
-                        <input type="text" class="form-control" id="streetAddress"
-                               value="@(Model.Friend.Address?.StreetAddress ?? "N/A")" readonly>
+                        <span class="row">Street address</span>
+                        <span class="row">@(Model.Friend.Address?.StreetAddress ?? "N/A")</span>
                     </div>
                     <div class="col-sm-6">
-                        <label for="zipCode" class="form-label">Zip code</label>
-                        <input type="text" class="form-control" id="zipCode"
-                               value="@(Model.Friend.Address?.ZipCode.ToString() ?? "N/A")" readonly>
+                        <span class="row">Zip code</span>
+                        <span class="row">@(Model.Friend.Address?.ZipCode.ToString() ?? "N/A")</span>
                     </div>
                 </div>
                 <div class="row g-3 mt-1">
                     <div class="col-sm-6">
-                        <label for="city" class="form-label">City</label>
-                        <input type="text" class="form-control" id="city"
-                               value="@(Model.Friend.Address?.City ?? " N/A")" readonly>
+                        <span class="row">City</span>
+                        <span class="row">@(Model.Friend.Address?.City ?? " N/A")</span>
                     </div>
                     <div class="col-sm-6">
-                        <label for="country" class="form-label">Country</label>
-                        <input type="text" class="form-control" id="country"
-                               value="@(Model.Friend.Address?.Country ?? "N/A")" readonly>
+                        <span class="row">Country</span>
+                        <span class="row">@(Model.Friend.Address?.Country ?? "N/A")</span>
                     </div>
                 </div>
 

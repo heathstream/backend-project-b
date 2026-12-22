@@ -19,7 +19,7 @@ public class FriendIM : InputModel
 
     public DateTime? Birthday { get; set; }
 
-    public AddressIM Address { get; set; }
+    public AddressIM Address { get; set; } = new();
     public List<PetIM> Pets { get; set; } = new();
     public List<QuoteIM> Quotes { get; set; } = new();
 
@@ -34,8 +34,9 @@ public class FriendIM : InputModel
     public FriendIM(IFriend f)
     {
         FriendId = f.FriendId;
-        FirstName = f.FirstName;
-        LastName = f.LastName;
+        FirstName = EditedFirstName = f.FirstName;
+        LastName = EditedLastName = f.LastName;
+        Email = EditedEmail = f.Email;
         Address = new AddressIM(f.Address);
         Pets = f.Pets.Select(p => new PetIM(p)).ToList();
         Quotes = f.Quotes.Select(q => new QuoteIM(q)).ToList();
@@ -45,6 +46,7 @@ public class FriendIM : InputModel
     {
         model.FirstName = FirstName;
         model.LastName = LastName;
+        model.Email = Email;
         return model;
     }
 
@@ -56,8 +58,8 @@ public class FriendIM : InputModel
             LastName = LastName,
             Email = Email,
             Birthday = Birthday,
-            AddressId = Address.AddressId,
-            PetsId = Pets.Select(p => p.PetId).ToList(),
-            QuotesId = Quotes.Select(q => q.QuoteId).ToList(),
+            AddressId = null,
+            PetsId = null,
+            QuotesId = null,
         };
 }

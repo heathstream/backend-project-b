@@ -30,10 +30,10 @@ public class AddressIM : InputModel
     public AddressIM(IAddress a)
     {
         AddressId = a.AddressId;
-        StreetAddress = a.StreetAddress;
-        ZipCode = a.ZipCode;
-        City = a.City;
-        Country = a.Country;
+        StreetAddress = EditedStreetAddress = a.StreetAddress;
+        ZipCode = EditedZipCode = a.ZipCode;
+        City = EditedCity = a.City;
+        Country = EditedCountry = a.Country;
     }
 
     public IAddress UpdateModel(IAddress model)

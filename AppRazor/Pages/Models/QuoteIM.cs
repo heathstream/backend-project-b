@@ -22,8 +22,8 @@ public class QuoteIM : InputModel
     public QuoteIM(IQuote q)
     {
         QuoteId = q.QuoteId;
-        Author = q.Author;
-        QuoteText = q.QuoteText;
+        Author = EditedAuthor = q.Author;
+        QuoteText = EditedQuoteText = q.QuoteText;
     }
 
     public IQuote UpdateModel(IQuote model)

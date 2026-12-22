@@ -2,9 +2,11 @@
 using AppRazor.SeidoHelpers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Models.DTO;
 using Models.Interfaces;
+using Seido.Utilities.SeedGenerator;
 using Services.Interfaces;
 
 namespace AppRazor.Pages
@@ -26,6 +28,16 @@ namespace AppRazor.Pages
 
         public ModelValidationResult ValidationResult { get; set; } =
             new ModelValidationResult(false, null, null);
+
+        public List<SelectListItem> CityItems { get; set; }
+
+        public List<SelectListItem> CountryItems { get; set; }
+
+        public List<SelectListItem> PetMoodItems { get; set; } =
+            new List<SelectListItem>().PopulateSelectList<AnimalMood>();
+
+        public List<SelectListItem> PetKindItems { get; set; } =
+            new List<SelectListItem>().PopulateSelectList<AnimalKind>();
 
         public async Task<IActionResult> OnGetAsync(Guid? id)
         {
@@ -125,9 +137,8 @@ namespace AppRazor.Pages
             int idx = FriendIM.Quotes.FindIndex(a => a.QuoteId == quoteId);
             string[] keys =
             {
-                $"FriendIM.Pets[{idx}].EditedName",
-                $"FriendIM.Pets[{idx}].EditedMood",
-                $"FriendIM.Pets[{idx}].EditedKind",
+                $"FriendIM.Quotes[{idx}].EditedAuthor",
+                $"FriendIM.Quotes[{idx}].EditedQuoteText",
             };
 
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
@@ -172,19 +183,21 @@ namespace AppRazor.Pages
                 return Page();
             }
 
-            IFriend friend =
-                (FriendIM.InputModelStatus == InputModelStatus.Inserted)
-                    ? (await _friendsService.CreateFriendAsync(FriendIM.CreateCuDto())).Item
-                    : (await _friendsService.ReadFriendAsync(FriendIM.FriendId, false)).Item;
+            bool isNew = FriendIM.InputModelStatus == InputModelStatus.Inserted;
+
+            IFriend friend = isNew
+                ? (await _friendsService.CreateFriendAsync(FriendIM.CreateCuDto())).Item
+                : (await _friendsService.ReadFriendAsync(FriendIM.FriendId, false)).Item;
+
+            FriendIM.FriendId = friend.FriendId;
+            friend = FriendIM.UpdateModel(friend);
+            await _friendsService.UpdateFriendAsync(new FriendCuDto(friend));
 
             await SaveAddress(friend);
             await SavePets(friend);
             await SaveQuotes(friend);
 
-            friend = FriendIM.UpdateModel(friend);
-            await _friendsService.UpdateFriendAsync(new FriendCuDto(friend));
-
-            return (FriendIM.InputModelStatus == InputModelStatus.Inserted)
+            return isNew
                 ? RedirectToPage("/FriendsList")
                 : RedirectToPage("/FriendDetails", new { id = FriendIM.FriendId });
         }
@@ -193,21 +206,11 @@ namespace AppRazor.Pages
         {
             var address = FriendIM.Address;
 
-            switch (address.InputModelStatus)
-            {
-                case InputModelStatus.Inserted:
-                    var dto = address.CreateCuDto();
-                    dto.FriendsId = [FriendIM.FriendId];
-                    await _addressesService.CreateAddressAsync(dto);
-                    break;
-                case InputModelStatus.Modified:
-                    var model = friend.Address;
-                    model = address.UpdateModel(model);
-                    if (!model.Friends.Any(f => f.FriendId == FriendIM.FriendId))
-                        model.Friends.Add(friend);
-                    await _addressesService.UpdateAddressAsync(new AddressCuDto(model));
-                    break;
-            }
+            var model = friend.Address;
+            model = address.UpdateModel(model);
+            if (!model.Friends.Any(f => f.FriendId == friend.FriendId))
+                model.Friends.Add(friend);
+            await _addressesService.UpdateAddressAsync(new AddressCuDto(model));
         }
 
         public async Task SavePets(IFriend friend)
@@ -221,7 +224,7 @@ namespace AppRazor.Pages
                         break;
                     case InputModelStatus.Inserted:
                         var dto = pet.CreateCuDto();
-                        dto.FriendId = FriendIM.FriendId;
+                        dto.FriendId = friend.FriendId;
                         await _petsService.CreatePetAsync(dto);
                         break;
                     case InputModelStatus.Modified:
@@ -245,13 +248,13 @@ namespace AppRazor.Pages
                         break;
                     case InputModelStatus.Inserted:
                         var dto = quote.CreateCuDto();
-                        dto.FriendsId = new List<Guid>() { FriendIM.FriendId };
+                        dto.FriendsId = new List<Guid>() { friend.FriendId };
                         await _quotesService.CreateQuoteAsync(dto);
                         break;
                     case InputModelStatus.Modified:
                         var model = friend.Quotes.First(p => p.QuoteId == quote.QuoteId);
                         model = quote.UpdateModel(model);
-                        if (!model.Friends.Any(f => f.FriendId == FriendIM.FriendId))
+                        if (!model.Friends.Any(f => f.FriendId == friend.FriendId))
                             model.Friends.Add(friend);
                         await _quotesService.UpdateQuoteAsync(new QuoteCuDto(model));
                         break;
@@ -272,6 +275,7 @@ namespace AppRazor.Pages
             IPetsService petsService,
             IQuotesService quotesService,
             IAddressesService addressesService,
+            SeedGenerator seeder,
             ILogger<FriendEditModel> logger
         )
         {
@@ -280,6 +284,15 @@ namespace AppRazor.Pages
             _quotesService = quotesService;
             _addressesService = addressesService;
             _logger = logger;
+
+            CityItems = seeder
+                .AllCitiesByCountry.SelectMany(c => c.Value)
+                .Select(c => new SelectListItem(c, c))
+                .ToList();
+
+            CountryItems = seeder
+                .AllCitiesByCountry.Select(c => new SelectListItem(c.Key, c.Key))
+                .ToList();
         }
     }
 }

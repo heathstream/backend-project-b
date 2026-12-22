@@ -27,21 +27,26 @@
             <div class="col-md-7 col-lg-10">
 
                 <div class="row g-3">
+
+                    <input asp-for="FriendIM.FriendId" type="hidden" />
+                    <input asp-for="FriendIM.InputModelStatus" type="hidden" />
+
                     <div class="col-sm-4">
                         <label for="firstName" class="form-label">First Name</label>
-                        <input type="text" class="form-control" id="firstName" value="@Model.FriendIM.FirstName"
-                               readonly>
+                        <input asp-for="FriendIM.FirstName" type="text" class="form-control" id="firstName"
+                               value="@Model.FriendIM.FirstName">
                     </div>
 
                     <div class="col-sm-4">
                         <label for="lastName" class="form-label">Last Name</label>
-                        <input type="text" class="form-control" id="lastName" value="@Model.FriendIM.LastName" readonly>
+                        <input asp-for="FriendIM.LastName" type="text" class="form-control" id="lastName"
+                               value="@Model.FriendIM.LastName">
                     </div>
 
                     <div class="col-sm-4">
                         <label for="email" class="form-label">Email</label>
-                        <input type="text" class="form-control" id="email" value="@(Model.FriendIM.Email ?? "N/A")"
-                               readonly>
+                        <input asp-for="FriendIM.Email" type="text" class="form-control" id="email"
+                               value="@(Model.FriendIM.Email ?? "")">
                     </div>
                 </div>
 
@@ -51,39 +56,42 @@
                 <div class="row g-3">
                     <div class="col-sm-6">
                         <label for="streetAddress" class="form-label">Street address</label>
-                        <input type="text" class="form-control" id="streetAddress"
-                               value="@(Model.FriendIM.Address?.StreetAddress ?? "N/A")" readonly>
+                        <input asp-for="FriendIM.Address.StreetAddress" type="text" class="form-control"
+                               id="streetAddress" value="@Model.FriendIM.Address.StreetAddress">
                     </div>
                     <div class="col-sm-6">
                         <label for="zipCode" class="form-label">Zip code</label>
-                        <input type="text" class="form-control" id="zipCode"
-                               value="@(Model.FriendIM.Address?.ZipCode.ToString() ?? "N/A")" readonly>
+                        <input asp-for="FriendIM.Address.ZipCode" type="text" class="form-control" id="zipCode"
+                               value="@Model.FriendIM.Address.ZipCode.ToString()">
                     </div>
                 </div>
                 <div class="row g-3 mt-1">
                     <div class="col-sm-6">
                         <label for="city" class="form-label">City</label>
-                        <input type="text" class="form-control" id="city"
-                               value="@(Model.FriendIM.Address?.City ?? " N/A")" readonly>
+                        <select asp-for="FriendIM.Address.City" asp-items="@Model.CityItems" class="form-control"
+                                id="city" value="@(Model.FriendIM.Address?.City ?? "")">
+                            <option value="">City</option>
+                        </select>
                     </div>
                     <div class="col-sm-6">
                         <label for="country" class="form-label">Country</label>
-                        <input type="text" class="form-control" id="country"
-                               value="@(Model.FriendIM.Address?.Country ?? "N/A")" readonly>
+                        <select asp-for="FriendIM.Address.Country" asp-items="@Model.CountryItems" class="form-control"
+                                id="country" value="@(Model.FriendIM.Address?.Country ?? "")">
+                            <option value="">Country</option>
+                        </select>
                     </div>
                 </div>
 
                 <div class="row g-1">
+
                     <h3 class="pb-2 mt-5">Pets</h3>
 
-                    <input type="hidden" name="petId" data-selected-id-target />
-
-                    <div class="row mb-2 text-center">
+                    <div class="row mb-2 text-start">
                         <div class="col-md-4 themed-grid-head-col">Name</div>
                         <div class="col-md-3 themed-grid-head-col">Kind</div>
                         <div class="col-md-3 themed-grid-head-col">Mood</div>
                         <div class="col-md-2 themed-grid-head-col">
-                            <button type="button" class="btn btn-sm" data-bs-toggle="collapse"
+                            <button type="button" class="btn btn-sm btn-success" data-bs-toggle="collapse"
                                     data-bs-target=".swap-new-pet">Add new</button>
                         </div>
                     </div>
@@ -94,11 +102,15 @@
                         </div>
 
                         <div class="col-md-3 themed-grid-col">
-                            <input asp-for="FriendIM.NewPet.Mood" placeholder="Mood" class="form-control" />
+                            <select asp-for="FriendIM.NewPet.Mood" asp-items="@Model.PetMoodItems" class="form-control"
+                                    value="@Model.FriendIM.NewPet.Mood">
+                            </select>
                         </div>
                             
                         <div class="col-md-3 themed-grid-col">
-                            <input asp-for="FriendIM.NewPet.Kind" placeholder="Kind" class="form-control" />
+                            <select asp-for="FriendIM.NewPet.Kind" asp-items="@Model.PetKindItems" class="form-control"
+                                    value="@Model.FriendIM.NewPet.Kind">
+                            </select>
                         </div>
 
                         <div class="col-md-2 themed-grid-col">
@@ -124,31 +136,54 @@
                         <div class="row mb-2 text-start">
                             <div class="col-md-4 themed-grid-col ">
                                 <div class="collapse show swap-edit-pet-@Model.FriendIM.Pets[i].PetId">
-                                    @Model.FriendIM.Pets[i].Name
+                                    @if (Model.FriendIM.Pets[i].InputModelStatus == Models.InputModelStatus.Deleted)
+                                    {
+                                        <s>@Model.FriendIM.Pets[i].Name</s>
+                                    }
+                                    else
+                                    {
+                                        @Model.FriendIM.Pets[i].Name
+                                    }
                                 </div>
                                 <div class="collapse swap-edit-pet-@Model.FriendIM.Pets[i].PetId">
                                     <input asp-for="FriendIM.Pets[i].EditedName" value="@Model.FriendIM.Pets[i].EditedName"
                                            class="form-control" />
                                 </div>
                             </div>
-                            
-                            <div class="col-md-3 themed-grid-col">
-                                <div class="collapse show swap-edit-pet-@Model.FriendIM.Pets[i].PetId">
-                                    @Model.FriendIM.Pets[i].Kind
-                                </div>
-                                <div class="collapse swap-edit-pet-@Model.FriendIM.Pets[i].PetId">
-                                    <input asp-for="FriendIM.Pets[i].EditedKind" value="@Model.FriendIM.Pets[i].EditedKind"
-                                           class="form-control" />
-                                </div>
-                            </div>
 
                             <div class="col-md-3 themed-grid-col">
                                 <div class="collapse show swap-edit-pet-@Model.FriendIM.Pets[i].PetId">
-                                    @Model.FriendIM.Pets[i].Mood
+                                    @if (Model.FriendIM.Pets[i].InputModelStatus == Models.InputModelStatus.Deleted)
+                                    {
+                                        <s>@Model.FriendIM.Pets[i].Mood</s>
+                                    }
+                                    else
+                                    {
+                                        @Model.FriendIM.Pets[i].Mood
+                                    }
                                 </div>
                                 <div class="collapse swap-edit-pet-@Model.FriendIM.Pets[i].PetId">
-                                    <input asp-for="FriendIM.Pets[i].EditedMood" value="@Model.FriendIM.Pets[i].EditedMood"
-                                           class="form-control" />
+                                    <select asp-for="FriendIM.Pets[i].EditedMood" asp-items="@Model.PetMoodItems"
+                                            class="form-control" value="@Model.FriendIM.Pets[i].EditedMood">
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-3 themed-grid-col">
+                                <div class="collapse show swap-edit-pet-@Model.FriendIM.Pets[i].PetId">
+                                    @if (Model.FriendIM.Pets[i].InputModelStatus == Models.InputModelStatus.Deleted)
+                                    {
+                                        <s>@Model.FriendIM.Pets[i].Kind</s>
+                                    }
+                                    else
+                                    {
+                                        @Model.FriendIM.Pets[i].Kind
+                                    }
+                                </div>
+                                <div class="collapse swap-edit-pet-@Model.FriendIM.Pets[i].PetId">
+                                    <select asp-for="FriendIM.Pets[i].EditedKind" asp-items="@Model.PetKindItems"
+                                            class="form-control" value="@Model.FriendIM.Pets[i].EditedKind">
+                                    </select>
                                 </div>
                             </div>
 
@@ -156,12 +191,12 @@
                                 <div class="collapse show swap-edit-pet-@Model.FriendIM.Pets[i].PetId">
                                     <button type="button" class="btn btn-success btn-sm" data-bs-toggle="collapse"
                                             data-bs-target=".swap-edit-pet-@Model.FriendIM.Pets[i].PetId">Edit</button>
-                                    <button type="submit" asp-page-handler="DeletePet" class="btn btn-danger btn-sm"
-                                            data-selected-id="@Model.FriendIM.Pets[i].PetId">Delete</button>
+                                    <button type="submit" asp-page-handler="DeletePet" name="petId"
+                                            class="btn btn-danger btn-sm" value="@Model.FriendIM.Pets[i].PetId">Delete</button>
                                 </div>
                                 <div class="collapse swap-edit-pet-@Model.FriendIM.Pets[i].PetId">
-                                    <button type="submit" asp-page-handler="EditPet" class="btn btn-success btn-sm"
-                                            data-selected-id="@Model.FriendIM.Pets[i].PetId">Ok</button>
+                                    <button type="submit" asp-page-handler="EditPet" name="petId"
+                                            class="btn btn-success btn-sm" value="@Model.FriendIM.Pets[i].PetId">Ok</button>
                                     <button type="button" class="btn btn-sm" data-bs-toggle="collapse"
                                             data-bs-target=".swap-edit-pet-@Model.FriendIM.Pets[i].PetId">Cancel</button>
                                 </div>
@@ -173,15 +208,32 @@
                 <div class=" row g-1">
                     <h3 class="pb-2 mt-5">Quotes</h3>
 
-                    <input type="hidden" name="quoteId" data-selected-id-target />
 
-                    <div class="row mb-2 text-center ">
+                    <div class="row mb-2 text-start ">
                         <div class="col-md-7 themed-grid-head-col">Quote</div>
                         <div class="col-md-3 themed-grid-head-col">Author</div>
-                        <div class="col-md-2 themed-grid-head-col" />
+                        <div class="col-md-2 themed-grid-head-col">
+                            <button type="button" class="btn btn-sm btn-success" data-bs-toggle="collapse"
+                                    data-bs-target=".swap-new-quote">Add new</button>
+                        </div>
                     </div>
 
-                    
+                    <div class="row mb-2 text-start collapse swap-new-quote">
+                        <div class="col-md-7 themed-grid-col ">
+                            <input asp-for="FriendIM.NewQuote.QuoteText" placeholder="Quote text"
+                                   class="form-control" />
+                        </div>
+
+                        <div class="col-md-3 themed-grid-col">
+                            <input asp-for="FriendIM.NewQuote.Author" placeholder="Author Name" class="form-control" />
+                        </div>
+
+                        <div class="col-md-2 themed-grid-col">
+                            <button type="submit" asp-page-handler="AddQuote" class="btn btn-success btn-sm">Ok</button>
+                            <button type="button" class="btn btn-sm" data-bs-toggle="collapse"
+                                    data-bs-target=".swap-new-quote">Cancel</button>
+                        </div>
+                    </div>
 
                     @for (int i = 0; i < Model.FriendIM.Quotes.Count; i++)
                     {
@@ -195,13 +247,52 @@
                                class="form-control" type="hidden" />
 
                         <div class="row mb-2 text-start">
-                            <div class="col-md-7 themed-grid-col">@Model.FriendIM.Quotes[i].QuoteText</div>
-                            <div class="col-md-3 themed-grid-col">@Model.FriendIM.Quotes[i].Author</div>
+                            <div class="col-md-7 themed-grid-col">
+                                <div class="collapse show swap-edit-quote-@Model.FriendIM.Quotes[i].QuoteId">
+                                    @if (Model.FriendIM.Quotes[i].InputModelStatus == Models.InputModelStatus.Deleted)
+                                    {
+                                        <s>@Model.FriendIM.Quotes[i].QuoteText</s>
+                                    }
+                                    else
+                                    {
+                                        @Model.FriendIM.Quotes[i].QuoteText
+                                    }
+                                </div>
+                                <div class="collapse swap-edit-quote-@Model.FriendIM.Quotes[i].QuoteId">
+                                    <input asp-for="FriendIM.Quotes[i].EditedQuoteText"
+                                           value="@Model.FriendIM.Quotes[i].EditedQuoteText" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-md-3 themed-grid-col">
+                                <div class="collapse show swap-edit-quote-@Model.FriendIM.Quotes[i].QuoteId">
+                                    @if (Model.FriendIM.Quotes[i].InputModelStatus == Models.InputModelStatus.Deleted)
+                                    {
+                                        <s> @Model.FriendIM.Quotes[i].Author</s>
+                                    }
+                                    else
+                                    {
+                                        @Model.FriendIM.Quotes[i].Author
+                                    }
+                                </div>
+                                <div class="collapse swap-edit-quote-@Model.FriendIM.Quotes[i].QuoteId">
+                                    <input asp-for="FriendIM.Quotes[i].EditedAuthor"
+                                           value="@Model.FriendIM.Quotes[i].EditedAuthor" class="form-control" />
+                                </div>
+                            </div>
                             <div class="col-md-2 themed-grid-col">
-                                <a asp-page-handler="EditQuote" class="btn btn-success btn-sm" type="submit"
-                                   data-selected-id="@Model.FriendIM.Quotes[i].QuoteId">Edit</a>
-                                <a asp-page-handler="DeleteQuote" class="btn btn-warning btn-sm" type="submit"
-                                   data-selected-id="@Model.FriendIM.Quotes[i].QuoteId">Delete</a>
+                                <div class="collapse show swap-edit-quote-@Model.FriendIM.Quotes[i].QuoteId">
+                                    <button type="button" class="btn btn-success btn-sm" data-bs-toggle="collapse"
+                                            data-bs-target=".swap-edit-quote-@Model.FriendIM.Quotes[i].QuoteId">Edit</button>
+                                    <button type="submit" asp-page-handler="DeleteQuote" name="quoteId"
+                                            class="btn btn-danger btn-sm"
+                                            value="@Model.FriendIM.Quotes[i].QuoteId">Delete</button>
+                                </div>
+                                <div class="collapse swap-edit-quote-@Model.FriendIM.Quotes[i].QuoteId">
+                                    <button type="submit" asp-page-handler="EditQuote" name="quoteId"
+                                            class="btn btn-success btn-sm" value="@Model.FriendIM.Quotes[i].QuoteId">Ok</button>
+                                    <button type="button" class="btn btn-sm" data-bs-toggle="collapse"
+                                            data-bs-target=".swap-edit-quote-@Model.FriendIM.Quotes[i].QuoteId">Cancel</button>
+                                </div>
                             </div>
                         </div>
                     }

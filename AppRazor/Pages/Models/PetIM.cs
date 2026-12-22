@@ -26,9 +26,9 @@ public class PetIM : InputModel
     public PetIM(IPet p)
     {
         PetId = p.PetId;
-        Name = p.Name;
-        Mood = p.Mood;
-        Kind = p.Kind;
+        Name = EditedName = p.Name;
+        Mood = EditedMood = p.Mood;
+        Kind = EditedKind = p.Kind;
     }
 
     public IPet UpdateModel(IPet model)
