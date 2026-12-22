@@ -109,7 +109,15 @@ namespace AppRazor.Pages
         public IActionResult OnPostDeletePet(Guid petId)
         {
             var pet = FriendIM.Pets.First(p => p.PetId == petId);
-            pet.InputModelStatus = InputModelStatus.Deleted;
+
+            if (pet.InputModelStatus == InputModelStatus.Inserted)
+            {
+                FriendIM.Pets.Remove(pet);
+            }
+            else
+            {
+                pet.InputModelStatus = InputModelStatus.Deleted;
+            }
 
             return Page();
         }
@@ -162,7 +170,15 @@ namespace AppRazor.Pages
         public IActionResult OnPostDeleteQuote(Guid quoteId)
         {
             var quote = FriendIM.Quotes.First(p => p.QuoteId == quoteId);
-            quote.InputModelStatus = InputModelStatus.Deleted;
+
+            if (quote.InputModelStatus == InputModelStatus.Inserted)
+            {
+                FriendIM.Quotes.Remove(quote);
+            }
+            else
+            {
+                quote.InputModelStatus = InputModelStatus.Deleted;
+            }
 
             return Page();
         }
