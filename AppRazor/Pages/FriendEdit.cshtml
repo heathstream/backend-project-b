@@ -87,9 +87,10 @@
                     <h3 class="pb-2 mt-5">Pets</h3>
 
                     <div class="row mb-2 text-start">
-                        <div class="col-md-4 themed-grid-head-col">Name</div>
+                        <div class="col-md-3 themed-grid-head-col">Name</div>
                         <div class="col-md-3 themed-grid-head-col">Kind</div>
-                        <div class="col-md-3 themed-grid-head-col">Mood</div>
+                        <div class="col-md-2 themed-grid-head-col">Mood</div>
+                        <div class="col-md-2 themed-grid-head-col">Status</div>
                         <div class="col-md-2 themed-grid-head-col">
                             <button type="button" class="btn btn-sm btn-success" data-bs-toggle="collapse"
                                     data-bs-target=".swap-new-pet">Add new</button>
@@ -97,7 +98,7 @@
                     </div>
 
                     <div class="row mb-2 text-start collapse swap-new-pet">
-                        <div class="col-md-4 themed-grid-col ">
+                        <div class="col-md-3 themed-grid-col ">
                             <input asp-for="FriendIM.NewPet.Name" placeholder="Name" class="form-control" />
                         </div>
 
@@ -107,11 +108,13 @@
                             </select>
                         </div>
                             
-                        <div class="col-md-3 themed-grid-col">
+                        <div class="col-md-2 themed-grid-col">
                             <select asp-for="FriendIM.NewPet.Kind" asp-items="@Model.PetKindItems" class="form-control"
                                     value="@Model.FriendIM.NewPet.Kind">
                             </select>
                         </div>
+
+                        <div class="col-md-2 themed-grid-col"></div>
 
                         <div class="col-md-2 themed-grid-col">
                             <button type="submit" asp-page-handler="AddPet" class="btn btn-success btn-sm">Ok</button>
@@ -134,7 +137,7 @@
                                class="form-control" type="hidden" />
 
                         <div class="row mb-2 text-start">
-                            <div class="col-md-4 themed-grid-col ">
+                            <div class="col-md-3 themed-grid-col ">
                                 <div class="collapse show swap-edit-pet-@Model.FriendIM.Pets[i].PetId">
                                     @if (Model.FriendIM.Pets[i].InputModelStatus == Models.InputModelStatus.Deleted)
                                     {
@@ -169,7 +172,7 @@
                                 </div>
                             </div>
                             
-                            <div class="col-md-3 themed-grid-col">
+                            <div class="col-md-2 themed-grid-col">
                                 <div class="collapse show swap-edit-pet-@Model.FriendIM.Pets[i].PetId">
                                     @if (Model.FriendIM.Pets[i].InputModelStatus == Models.InputModelStatus.Deleted)
                                     {
@@ -185,6 +188,21 @@
                                             class="form-control" value="@Model.FriendIM.Pets[i].EditedKind">
                                     </select>
                                 </div>
+                            </div>
+
+                            <div class="col-md-2 themed-grid-col">
+                                @if (Model.FriendIM.Pets[i].InputModelStatus == Models.InputModelStatus.Deleted)
+                                {
+                                    <span>Deleted</span>
+                                }
+                                else if (Model.FriendIM.Pets[i].InputModelStatus == Models.InputModelStatus.Modified)
+                                {
+                                    <span>Edited</span>
+                                }
+                                else if (Model.FriendIM.Pets[i].InputModelStatus == Models.InputModelStatus.Inserted)
+                                {
+                                    <span>Added</span>
+                                }
                             </div>
 
                             <div class="col-md-2 themed-grid-col">
@@ -210,8 +228,9 @@
 
 
                     <div class="row mb-2 text-start ">
-                        <div class="col-md-7 themed-grid-head-col">Quote</div>
+                        <div class="col-md-5 themed-grid-head-col">Quote</div>
                         <div class="col-md-3 themed-grid-head-col">Author</div>
+                        <div class="col-md-2 themed-grid-head-col">Status</div>
                         <div class="col-md-2 themed-grid-head-col">
                             <button type="button" class="btn btn-sm btn-success" data-bs-toggle="collapse"
                                     data-bs-target=".swap-new-quote">Add new</button>
@@ -219,7 +238,7 @@
                     </div>
 
                     <div class="row mb-2 text-start collapse swap-new-quote">
-                        <div class="col-md-7 themed-grid-col ">
+                        <div class="col-md-5 themed-grid-col ">
                             <input asp-for="FriendIM.NewQuote.QuoteText" placeholder="Quote text"
                                    class="form-control" />
                         </div>
@@ -228,7 +247,9 @@
                             <input asp-for="FriendIM.NewQuote.Author" placeholder="Author Name" class="form-control" />
                         </div>
 
-                        <div class="col-md-2 themed-grid-col">
+                        <div class="col-md-2 themed-grid-col"></div>
+
+                        <div class="col-md-2 themed-grid-col d-flex flex-row">
                             <button type="submit" asp-page-handler="AddQuote" class="btn btn-success btn-sm">Ok</button>
                             <button type="button" class="btn btn-sm" data-bs-toggle="collapse"
                                     data-bs-target=".swap-new-quote">Cancel</button>
@@ -247,7 +268,7 @@
                                class="form-control" type="hidden" />
 
                         <div class="row mb-2 text-start">
-                            <div class="col-md-7 themed-grid-col">
+                            <div class="col-md-5 themed-grid-col">
                                 <div class="collapse show swap-edit-quote-@Model.FriendIM.Quotes[i].QuoteId">
                                     @if (Model.FriendIM.Quotes[i].InputModelStatus == Models.InputModelStatus.Deleted)
                                     {
@@ -278,6 +299,20 @@
                                     <input asp-for="FriendIM.Quotes[i].EditedAuthor"
                                            value="@Model.FriendIM.Quotes[i].EditedAuthor" class="form-control" />
                                 </div>
+                            </div>
+                            <div class="col-md-2 themed-grid-col">
+                                @if (Model.FriendIM.Quotes[i].InputModelStatus == Models.InputModelStatus.Deleted)
+                                {
+                                    <span>Deleted</span>
+                                }
+                                else if (Model.FriendIM.Quotes[i].InputModelStatus == Models.InputModelStatus.Modified)
+                                {
+                                    <span>Edited</span>
+                                }
+                                else if (Model.FriendIM.Quotes[i].InputModelStatus == Models.InputModelStatus.Inserted)
+                                {
+                                    <span>Added</span>
+                                }
                             </div>
                             <div class="col-md-2 themed-grid-col">
                                 <div class="collapse show swap-edit-quote-@Model.FriendIM.Quotes[i].QuoteId">
