@@ -3,7 +3,6 @@ using AppRazor.SeidoHelpers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Models.DTO;
 using Models.Interfaces;
 using Seido.Utilities.SeedGenerator;

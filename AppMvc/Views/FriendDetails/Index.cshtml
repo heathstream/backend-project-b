@@ -1,0 +1,103 @@
+﻿@model FriendDetailsModel
+@{
+    ViewData["Title"] = "Friend Details";
+}
+
+<div class="container px-4 py-4" id="friend-details">
+    <h2 class="pb-2 border-bottom">
+        Friend Details
+        <a asp-page="/FriendEdit" asp-route-id="@Model.Friend.FriendId">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1em" height="1em">
+                <use xlink:href="#edit" />
+            </svg>
+        </a>
+    </h2>
+    <form class="needs-validation" novalidate>
+        <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+            <div class="col-md-7 col-lg-10">
+
+                <div class="row g-3">
+                    <div class="col-sm-4">
+                        <span class="row">First Name</span>
+                        <span class="row">@Model.Friend.FirstName</span>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <span class="row">Last Name</span>
+                        <span class="row">@Model.Friend.LastName</span>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <span class="row">Email</span>
+                        <span class="row">@(Model.Friend.Email ?? "N/A")</span>
+                    </div>
+                </div>
+
+                <h3 class="pb-2 mt-5">Address</h3>
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <span class="row">Street address</span>
+                        <span class="row">@(Model.Friend.Address?.StreetAddress ?? "N/A")</span>
+                    </div>
+                    <div class="col-sm-6">
+                        <span class="row">Zip code</span>
+                        <span class="row">@(Model.Friend.Address?.ZipCode.ToString() ?? "N/A")</span>
+                    </div>
+                </div>
+                <div class="row g-3 mt-1">
+                    <div class="col-sm-6">
+                        <span class="row">City</span>
+                        <span class="row">@(Model.Friend.Address?.City ?? " N/A")</span>
+                    </div>
+                    <div class="col-sm-6">
+                        <span class="row">Country</span>
+                        <span class="row">@(Model.Friend.Address?.Country ?? "N/A")</span>
+                    </div>
+                </div>
+
+                <div class="row g-1">
+                    <h3 class="pb-2 mt-5">Pets</h3>
+
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-4 themed-grid-head-col">Name</div>
+                        <div class="col-md-3 themed-grid-head-col">Kind</div>
+                        <div class="col-md-3 themed-grid-head-col">Mood</div>
+                        <div class="col-md-2 themed-grid-head-col" />
+                    </div>
+                    @foreach (var item in Model.Friend.Pets)
+                    {
+                        <div class="row mb-2 text-start">
+                            <div class="col-md-4 themed-grid-col">@item.Name</div>
+                            <div class="col-md-3 themed-grid-col">@item.Kind</div>
+                            <div class="col-md-3 themed-grid-col">@item.Mood</div>
+                            <div class="col-md-2 themed-grid-col">
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="row g-1">
+                    <h3 class="pb-2 mt-5">Quotes</h3>
+
+                    <div class="row mb-2 text-center ">
+                        <div class="col-md-7 themed-grid-head-col">Quote</div>
+                        <div class="col-md-3 themed-grid-head-col">Author</div>
+                        <div class="col-md-2 themed-grid-head-col" />
+                    </div>
+                    @foreach (var item in Model.Friend.Quotes)
+                    {
+                        <div class="row mb-2 text-start">
+                            <div class="col-md-7 themed-grid-col">@item.QuoteText</div>
+                            <div class="col-md-3 themed-grid-col">@item.Author</div>
+                            <div class="col-md-2 themed-grid-col">
+                            </div>
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </form>
+</div>
+
