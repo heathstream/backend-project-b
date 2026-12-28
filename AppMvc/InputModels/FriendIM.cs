@@ -37,7 +37,7 @@ public class FriendIM : InputModel
         FirstName = EditedFirstName = f.FirstName;
         LastName = EditedLastName = f.LastName;
         Email = EditedEmail = f.Email;
-        Address = new AddressIM(f.Address);
+        Address = f.Address != null ? new AddressIM(f.Address) : Address;
         Pets = f.Pets.Select(p => new PetIM(p)).ToList();
         Quotes = f.Quotes.Select(q => new QuoteIM(q)).ToList();
     }

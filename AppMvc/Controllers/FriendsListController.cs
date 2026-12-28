@@ -16,13 +16,15 @@ public class FriendsListController : Controller
         string pageNumber,
         string search,
         string country,
-        string city
+        string city,
+        bool useSeeds = true
     )
     {
         var vm = new FriendsListModel();
 
         vm.ThisPageNr = int.TryParse(pageNumber, out int number) ? number : vm.ThisPageNr;
         vm.SearchFilter = search;
+        vm.UseSeeds = useSeeds;
 
         LoadCitiesAndCountries(vm);
         vm.AppliedCountryFilter = vm.CountryFilter = country;
@@ -70,7 +72,7 @@ public class FriendsListController : Controller
     async Task LoadFriends(FriendsListModel vm)
     {
         var response = await _friendsService.ReadFriendsAsync(
-            true,
+            vm.UseSeeds,
             false,
             vm.SearchFilter?.Trim().ToLower(),
             vm.ThisPageNr,

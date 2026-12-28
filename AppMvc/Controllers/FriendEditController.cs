@@ -48,7 +48,8 @@ public class FriendEditController : Controller
         if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
         {
             vm.ValidationResult = validationResult;
-            return View(vm);
+            PopulateCitiesAndCountries(vm);
+            return View("Index", vm);
         }
 
         vm.FriendIM.NewPet.InputModelStatus = InputModelStatus.Inserted;
@@ -74,6 +75,7 @@ public class FriendEditController : Controller
         if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
         {
             vm.ValidationResult = validationResult;
+            PopulateCitiesAndCountries(vm);
             return View("Index", vm);
         }
 
@@ -104,6 +106,7 @@ public class FriendEditController : Controller
             pet.InputModelStatus = InputModelStatus.Deleted;
         }
 
+        PopulateCitiesAndCountries(vm);
         return View("Index", vm);
     }
 
@@ -115,6 +118,7 @@ public class FriendEditController : Controller
         if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
         {
             vm.ValidationResult = validationResult;
+            PopulateCitiesAndCountries(vm);
             return View("Index", vm);
         }
 
@@ -139,6 +143,7 @@ public class FriendEditController : Controller
         if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
         {
             vm.ValidationResult = validationResult;
+            PopulateCitiesAndCountries(vm);
             return View("Index", vm);
         }
 
@@ -180,6 +185,10 @@ public class FriendEditController : Controller
             "FriendIM.LastName",
             "FriendIM.Birthday",
             "FriendIM.Email",
+            "FriendIM.Address.StreetAddress",
+            "FriendIM.Address.ZipCode",
+            "FriendIM.Address.City",
+            "FriendIM.Address.Country",
         };
 
         if (!ModelState.IsValidPartially(out var validationResult, keys))
@@ -210,12 +219,25 @@ public class FriendEditController : Controller
         async Task SaveAddress(IFriend friend)
         {
             var address = vm.FriendIM.Address;
-
             var model = friend.Address;
-            model = address.UpdateModel(model);
-            if (!model.Friends.Any(f => f.FriendId == friend.FriendId))
-                model.Friends.Add(friend);
-            await _addressesService.UpdateAddressAsync(new AddressCuDto(model));
+
+            if (model != null)
+            {
+                model = address.UpdateModel(model);
+
+                if (!model.Friends.Any(f => f.FriendId == friend.FriendId))
+                {
+                    model.Friends.Add(friend);
+                }
+
+                await _addressesService.UpdateAddressAsync(new AddressCuDto(model));
+            }
+            else
+            {
+                var cuDto = address.CreateCuDto();
+                cuDto.FriendsId = [friend.FriendId];
+                model = (await _addressesService.CreateAddressAsync(cuDto)).Item;
+            }
         }
 
         async Task SavePets(IFriend friend)
@@ -274,7 +296,8 @@ public class FriendEditController : Controller
         var friend = (await _friendsService.ReadFriendAsync(vm.FriendIM.FriendId, false)).Item;
         vm.FriendIM = new FriendIM(friend);
         ModelState.Clear();
-        return View(vm);
+        PopulateCitiesAndCountries(vm);
+        return View("Index", vm);
     }
 
     void PopulateCitiesAndCountries(FriendEditModel vm)

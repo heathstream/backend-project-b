@@ -28,7 +28,7 @@ public class AdminController : Controller
             }
             await _adminService.SeedAsync(vm.NrOfItemsToSeed);
 
-            return RedirectToPage("/Overview");
+            return RedirectToAction("Overview");
         }
 
         await LoadGuestInfoAsync(vm);

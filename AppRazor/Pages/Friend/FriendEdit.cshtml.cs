@@ -213,19 +213,33 @@ namespace AppRazor.Pages
             await SaveQuotes(friend);
 
             return isNew
-                ? RedirectToPage("/FriendsList")
-                : RedirectToPage("/FriendDetails", new { id = FriendIM.FriendId });
+                ? RedirectToPage("/Friend/FriendsList")
+                : RedirectToPage("/Friend/FriendDetails", new { id = FriendIM.FriendId });
         }
 
         public async Task SaveAddress(IFriend friend)
         {
             var address = FriendIM.Address;
-
             var model = friend.Address;
-            model = address.UpdateModel(model);
-            if (!model.Friends.Any(f => f.FriendId == friend.FriendId))
-                model.Friends.Add(friend);
-            await _addressesService.UpdateAddressAsync(new AddressCuDto(model));
+
+            if (model != null)
+            {
+                model = address.UpdateModel(model);
+
+                if (!model.Friends.Any(f => f.FriendId == friend.FriendId))
+                {
+                    model.Friends.Add(friend);
+                }
+
+                await _addressesService.UpdateAddressAsync(new AddressCuDto(model));
+            }
+            else
+            {
+                var cuDto = address.CreateCuDto();
+                cuDto.FriendsId = [friend.FriendId];
+
+                await _addressesService.CreateAddressAsync(cuDto);
+            }
         }
 
         public async Task SavePets(IFriend friend)

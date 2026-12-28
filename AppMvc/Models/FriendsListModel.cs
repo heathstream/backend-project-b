@@ -34,5 +34,7 @@ public class FriendsListModel
     public string AppliedCityFilter { get; set; }
     public List<string> ValidCities = new();
 
+    public bool UseSeeds { get; set; }
+
     public FriendsListModel() { }
 }

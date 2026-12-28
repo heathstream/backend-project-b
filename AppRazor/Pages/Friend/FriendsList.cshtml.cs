@@ -1,7 +1,6 @@
 using AppRazor.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Models.Interfaces;
 using Seido.Utilities.SeedGenerator;
 using Services.Interfaces;
 
@@ -50,15 +49,20 @@ namespace AppRazor.Pages
         public string AppliedCityFilter { get; set; }
         public List<string> ValidCities = new();
 
+        [BindProperty]
+        public bool UseSeeds { get; set; }
+
         public async Task<IActionResult> OnGet(
             string pageNumber,
             string search,
             string country,
-            string city
+            string city,
+            bool useSeeds = true
         )
         {
             ThisPageNr = int.TryParse(pageNumber, out int number) ? number : ThisPageNr;
             SearchFilter = search;
+            UseSeeds = useSeeds;
 
             LoadCitiesAndCountries();
             AppliedCountryFilter = CountryFilter = country;
@@ -103,7 +107,7 @@ namespace AppRazor.Pages
         async Task LoadFriends()
         {
             var response = await _friendsService.ReadFriendsAsync(
-                true,
+                UseSeeds,
                 false,
                 SearchFilter?.Trim().ToLower(),
                 ThisPageNr,

@@ -31,7 +31,7 @@
                     <button asp-controller="FriendsList" asp-action="Search" class="btn btn-outline-success"
                             type="submit">Search</button>
                 </div>
-                <div class="col-md-3 ">
+                <div class="col-md-2 ">
                     <select class="form-select" asp-for="CountryFilter"
                             onchange="this.form.requestSubmit(document.getElementById('btnCountryChanged'))">
                         <option value="">All countries</option>
@@ -43,7 +43,7 @@
                     <button id="btnCountryChanged" asp-controller="FriendsList" asp-action="ChangeCountry" type="submit"
                             hidden></button>
                 </div>
-                <div class="col-md-3 ">
+                <div class="col-md-2 ">
                     <select class="form-select" asp-for="CityFilter"
                             onchange="this.form.requestSubmit(document.getElementById('btnCityChanged'))">
                         <option value="">All cities</option>
@@ -55,6 +55,25 @@
                     <button id="btnCityChanged" asp-controller="FriendsList" asp-action="ChangeCity" type="submit"
                             hidden></button>
                 </div>
+                <div class="col-md-2 d-flex flex-row">
+                    <input asp-for="UseSeeds" class="form-check-input" type="checkbox" id="useSeeds">
+                    <label class="form-check-label" for="useSeeds">Seeded</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-2 text-center">
+            <div class="col-md-4 themed-grid-col">
+                Name
+            </div>
+            <div class="col-md-3 themed-grid-col">
+                City
+            </div>
+            <div class="col-md-3 themed-grid-col">
+                Country
+            </div>
+            <div class="col-md-2 themed-grid-col">
+                <a class="btn btn-sm btn-success" asp-controller="FriendEdit" asp-action="Index">Add new</a>
             </div>
         </div>
 
@@ -77,8 +96,8 @@
                     @Model.FriendIMs[i].Address?.Country
                 </div>
                 <div class="col-md-2 themed-grid-col">
-                    <a asp-page="/FriendDetails" asp-route-id=@Model.FriendIMs[i].FriendId class="btn btn-success btn-sm"
-                       type="button">Details</a>
+                    <a asp-controller="FriendDetails" asp-action="Index" asp-route-id=@Model.FriendIMs[i].FriendId
+                       class="btn btn-success btn-sm" type="button">Details</a>
                 </div>
             </div>
         }
@@ -88,25 +107,27 @@
     <nav aria-label="Pagination">
         <ul class="pagination">
             <li class="page-item">
-                <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@Model.PrevPageNr"
-                   asp-route-search="@Model.SearchFilter" asp-route-country="@Model.AppliedCountryFilter"
-                   asp-route-city="@Model.AppliedCityFilter" aria-label="Previous">
+                <a class="page-link" asp-controller="FriendsList" asp-action="Index"
+                   asp-route-pageNumber="@Model.PrevPageNr" asp-route-search="@Model.SearchFilter"
+                   asp-route-country="@Model.AppliedCountryFilter" asp-route-city="@Model.AppliedCityFilter"
+                   aria-label="Previous">
                     <span aria-hidden="true">&laquo;</span>
                 </a>
             </li>
             @for (int i = 0; i < Model.PresentPages; i++)
             {
                 <li class="page-item">
-                    <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@i"
+                    <a class="page-link" asp-controller="FriendsList" asp-action="Index" asp-route-pageNumber="@i"
                        asp-route-search="@Model.SearchFilter" asp-route-country="@Model.AppliedCountryFilter"
                        asp-route-city="@Model.AppliedCityFilter">@(i + 1)</a>
                 </li>
 
             }
             <li class="page-item">
-                <a class="page-link" asp-page="/FriendsList" asp-route-pageNumber="@Model.NextPageNr"
-                   asp-route-search="@Model.SearchFilter" asp-route-country="@Model.AppliedCountryFilter"
-                   asp-route-city="@Model.AppliedCityFilter" aria-label="Next">
+                <a class="page-link" asp-controller="FriendsList" asp-action="Index"
+                   asp-route-pageNumber="@Model.NextPageNr" asp-route-search="@Model.SearchFilter"
+                   asp-route-country="@Model.AppliedCountryFilter" asp-route-city="@Model.AppliedCityFilter"
+                   aria-label="Next">
                     <span aria-hidden="true">&raquo;</span>
                 </a>
             </li>
