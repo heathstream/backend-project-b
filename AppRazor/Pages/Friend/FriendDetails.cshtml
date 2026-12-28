@@ -60,19 +60,19 @@
                 <div class="row g-1">
                     <h3 class="pb-2 mt-5">Pets</h3>
 
-                    <div class="row mb-2 text-center">
-                        <div class="col-md-4 themed-grid-head-col">Name</div>
+                    <div class="row mb-2 text-start">
+                        <div class="col-md-3 themed-grid-head-col">Name</div>
                         <div class="col-md-3 themed-grid-head-col">Kind</div>
-                        <div class="col-md-3 themed-grid-head-col">Mood</div>
-                        <div class="col-md-2 themed-grid-head-col" />
+                        <div class="col-md-2 themed-grid-head-col">Mood</div>
+                        <div class="col-md-4 themed-grid-head-col" />
                     </div>
                     @foreach (var item in Model.Friend.Pets)
                     {
                         <div class="row mb-2 text-start">
-                            <div class="col-md-4 themed-grid-col">@item.Name</div>
+                            <div class="col-md-3 themed-grid-col">@item.Name</div>
                             <div class="col-md-3 themed-grid-col">@item.Kind</div>
-                            <div class="col-md-3 themed-grid-col">@item.Mood</div>
-                            <div class="col-md-2 themed-grid-col">
+                            <div class="col-md-2 themed-grid-col">@item.Mood</div>
+                            <div class="col-md-4 themed-grid-col">
                             </div>
                         </div>
                     }
@@ -81,17 +81,17 @@
                 <div class="row g-1">
                     <h3 class="pb-2 mt-5">Quotes</h3>
 
-                    <div class="row mb-2 text-center ">
-                        <div class="col-md-7 themed-grid-head-col">Quote</div>
+                    <div class="row mb-2 text-start ">
+                        <div class="col-md-5 themed-grid-head-col">Quote</div>
                         <div class="col-md-3 themed-grid-head-col">Author</div>
-                        <div class="col-md-2 themed-grid-head-col" />
+                        <div class="col-md-4 themed-grid-head-col" />
                     </div>
                     @foreach (var item in Model.Friend.Quotes)
                     {
                         <div class="row mb-2 text-start">
-                            <div class="col-md-7 themed-grid-col">@item.QuoteText</div>
+                            <div class="col-md-5 themed-grid-col">@item.QuoteText</div>
                             <div class="col-md-3 themed-grid-col">@item.Author</div>
-                            <div class="col-md-2 themed-grid-col">
+                            <div class="col-md-4 themed-grid-col">
                             </div>
                         </div>
                     }

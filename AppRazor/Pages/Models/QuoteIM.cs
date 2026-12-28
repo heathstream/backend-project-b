@@ -14,7 +14,10 @@ public class QuoteIM : InputModel
     [Required(ErrorMessage = "A quote must have text.")]
     public string QuoteText { get; set; }
 
+    [Required(ErrorMessage = "A quote must have an author.")]
     public string EditedAuthor { get; set; }
+
+    [Required(ErrorMessage = "A quote must have text.")]
     public string EditedQuoteText { get; set; }
 
     public QuoteIM() { }

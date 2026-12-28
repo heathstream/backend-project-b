@@ -20,9 +20,16 @@ public class AddressIM : InputModel
     [Required(ErrorMessage = "An address must have a country.")]
     public string Country { get; set; }
 
+    [Required(ErrorMessage = "An address must have a street address.")]
     public string EditedStreetAddress { get; set; }
+
+    [Required(ErrorMessage = "An address must have a zip code.")]
     public int EditedZipCode { get; set; }
+
+    [Required(ErrorMessage = "An address must have a city.")]
     public string EditedCity { get; set; }
+
+    [Required(ErrorMessage = "An address must have a country.")]
     public string EditedCountry { get; set; }
 
     public AddressIM() { }

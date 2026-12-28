@@ -17,8 +17,13 @@ public class PetIM : InputModel
     [Required(ErrorMessage = "A pet must be a kind of animal.")]
     public AnimalKind? Kind { get; set; }
 
+    [Required(ErrorMessage = "A pet must have a name.")]
     public string EditedName { get; set; }
+
+    [Required(ErrorMessage = "A pet must have a mood.")]
     public AnimalMood? EditedMood { get; set; }
+
+    [Required(ErrorMessage = "A pet must be a kind of animal.")]
     public AnimalKind? EditedKind { get; set; }
 
     public PetIM() { }

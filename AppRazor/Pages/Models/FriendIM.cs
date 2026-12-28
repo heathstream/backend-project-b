@@ -23,9 +23,15 @@ public class FriendIM : InputModel
     public List<PetIM> Pets { get; set; } = new();
     public List<QuoteIM> Quotes { get; set; } = new();
 
+    [Required(ErrorMessage = "A friend must have a first name.")]
     public string EditedFirstName { get; set; }
+
+    [Required(ErrorMessage = "A friend must have a last name.")]
     public string EditedLastName { get; set; }
+
+    [Required(ErrorMessage = "A friend must have an email address.")]
     public string EditedEmail { get; set; }
+
     public PetIM NewPet { get; set; } = new();
     public QuoteIM NewQuote { get; set; } = new();
 

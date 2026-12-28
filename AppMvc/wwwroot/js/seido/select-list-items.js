@@ -9,7 +9,7 @@ function clickHandler (event)  {
     var selectedItem = btn.dataset.seidoSelectedItemId;
     
     //Find all input elements that shall have the the selected item as value 
-    let elems = document.querySelectorAll('input[data-selected-id-target]');
+    let elems = document.querySelectorAll('input[data-seido-selected-item-id-target]');
     elems.forEach(elem => {
       elem.value = selectedItem;
     });
@@ -19,7 +19,7 @@ function clickHandler (event)  {
 }
 
 //Add clickHandler to all tags that define the data property data-seido-selected-item-id
-let selems = document.querySelectorAll('*[data-selected-id]');
+let selems = document.querySelectorAll('*[data-seido-selected-item-id]');
 selems.forEach(elem => {
   elem.addEventListener('click', clickHandler);
 });
