@@ -13,7 +13,7 @@ public class AdminController : Controller
     {
         var vm = new SeedModel();
         await LoadGuestInfoAsync(vm);
-        return View();
+        return View(vm);
     }
 
     [HttpPost]
