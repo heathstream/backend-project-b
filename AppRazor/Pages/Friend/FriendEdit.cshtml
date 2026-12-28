@@ -35,18 +35,24 @@
                         <label for="firstName" class="form-label">First Name</label>
                         <input asp-for="FriendIM.FirstName" type="text" class="form-control" id="firstName"
                                value="@Model.FriendIM.FirstName">
+                        <span asp-validation-for="FriendIM.FirstName" class="text-danger"></span>
+
                     </div>
 
                     <div class="col-sm-4">
                         <label for="lastName" class="form-label">Last Name</label>
                         <input asp-for="FriendIM.LastName" type="text" class="form-control" id="lastName"
                                value="@Model.FriendIM.LastName">
+                        <span asp-validation-for="FriendIM.LastName" class="text-danger"></span>
+
                     </div>
 
                     <div class="col-sm-4">
                         <label for="email" class="form-label">Email</label>
-                        <input asp-for="FriendIM.Email" type="text" class="form-control" id="email"
+                        <input asp-for="FriendIM.Email" type="email" class="form-control" id="email"
                                value="@(Model.FriendIM.Email ?? "")">
+                        <span asp-validation-for="FriendIM.Email" class="text-danger"></span>
+
                     </div>
                 </div>
 
@@ -58,11 +64,15 @@
                         <label for="streetAddress" class="form-label">Street address</label>
                         <input asp-for="FriendIM.Address.StreetAddress" type="text" class="form-control"
                                id="streetAddress" value="@Model.FriendIM.Address.StreetAddress">
+                        <span asp-validation-for="FriendIM.Address.StreetAddress" class="text-danger"></span>
+
                     </div>
                     <div class="col-sm-6">
                         <label for="zipCode" class="form-label">Zip code</label>
-                        <input asp-for="FriendIM.Address.ZipCode" type="text" class="form-control" id="zipCode"
+                        <input asp-for="FriendIM.Address.ZipCode" type="number" class="form-control" id="zipCode"
                                value="@Model.FriendIM.Address.ZipCode.ToString()">
+                        <span asp-validation-for="FriendIM.Address.ZipCode" class="text-danger"></span>
+
                     </div>
                 </div>
                 <div class="row g-3 mt-1">
@@ -72,6 +82,8 @@
                                 id="city" value="@(Model.FriendIM.Address?.City ?? "")">
                             <option value="">City</option>
                         </select>
+                        <span asp-validation-for="FriendIM.Address.City" class="text-danger"></span>
+
                     </div>
                     <div class="col-sm-6">
                         <label for="country" class="form-label">Country</label>
@@ -79,6 +91,8 @@
                                 id="country" value="@(Model.FriendIM.Address?.Country ?? "")">
                             <option value="">Country</option>
                         </select>
+                        <span asp-validation-for="FriendIM.Address.Country" class="text-danger"></span>
+
                     </div>
                 </div>
 
@@ -100,18 +114,24 @@
                     <div class="row mb-2 text-start collapse swap-new-pet">
                         <div class="col-md-3 themed-grid-col ">
                             <input asp-for="FriendIM.NewPet.Name" placeholder="Name" class="form-control" />
+                            <span asp-validation-for="FriendIM.NewPet.Name" class="text-danger"></span>
+
                         </div>
 
                         <div class="col-md-3 themed-grid-col">
                             <select asp-for="FriendIM.NewPet.Mood" asp-items="@Model.PetMoodItems" class="form-control"
                                     value="@Model.FriendIM.NewPet.Mood">
                             </select>
+                            <span asp-validation-for="FriendIM.NewPet.Mood" class="text-danger"></span>
+
                         </div>
                             
                         <div class="col-md-2 themed-grid-col">
                             <select asp-for="FriendIM.NewPet.Kind" asp-items="@Model.PetKindItems" class="form-control"
                                     value="@Model.FriendIM.NewPet.Kind">
                             </select>
+                            <span asp-validation-for="FriendIM.NewPet.Kind" class="text-danger"></span>
+
                         </div>
 
                         <div class="col-md-2 themed-grid-col"></div>
@@ -153,6 +173,8 @@
                                 <div class="collapse swap-edit-pet-@Model.FriendIM.Pets[i].PetId">
                                     <input asp-for="FriendIM.Pets[i].EditedName" value="@Model.FriendIM.Pets[i].EditedName"
                                            class="form-control" />
+                                    <span asp-validation-for="FriendIM.Pets[i].EditedName" class="text-danger"></span>
+
                                 </div>
                             </div>
 
@@ -171,6 +193,8 @@
                                     <select asp-for="FriendIM.Pets[i].EditedMood" asp-items="@Model.PetMoodItems"
                                             class="form-control" value="@Model.FriendIM.Pets[i].EditedMood">
                                     </select>
+                                    <span asp-validation-for="FriendIM.Pets[i].EditedMood" class="text-danger"></span>
+
                                 </div>
                             </div>
                             
@@ -189,6 +213,8 @@
                                     <select asp-for="FriendIM.Pets[i].EditedKind" asp-items="@Model.PetKindItems"
                                             class="form-control" value="@Model.FriendIM.Pets[i].EditedKind">
                                     </select>
+                                    <span asp-validation-for="FriendIM.Pets[i].EditedKind" class="text-danger"></span>
+
                                 </div>
                             </div>
 
@@ -248,10 +274,14 @@
                         <div class="col-md-5 themed-grid-col ">
                             <input asp-for="FriendIM.NewQuote.QuoteText" placeholder="Quote text"
                                    class="form-control" />
+                            <span asp-validation-for="FriendIM.NewQuote.QuoteText" class="text-danger"></span>
+
                         </div>
 
                         <div class="col-md-3 themed-grid-col">
                             <input asp-for="FriendIM.NewQuote.Author" placeholder="Author Name" class="form-control" />
+                            <span asp-validation-for="FriendIM.NewQuote.Author" class="text-danger"></span>
+
                         </div>
 
                         <div class="col-md-2 themed-grid-col"></div>
@@ -291,6 +321,8 @@
                                 <div class="collapse swap-edit-quote-@Model.FriendIM.Quotes[i].QuoteId">
                                     <input asp-for="FriendIM.Quotes[i].EditedQuoteText"
                                            value="@Model.FriendIM.Quotes[i].EditedQuoteText" class="form-control" />
+                                    <span asp-validation-for="FriendIM.Quotes[i].EditedQuoteText"
+                                          class="text-danger"></span>
                                 </div>
                             </div>
                             <div class="col-md-3 themed-grid-col">
@@ -307,6 +339,8 @@
                                 <div class="collapse swap-edit-quote-@Model.FriendIM.Quotes[i].QuoteId">
                                     <input asp-for="FriendIM.Quotes[i].EditedAuthor"
                                            value="@Model.FriendIM.Quotes[i].EditedAuthor" class="form-control" />
+                                    <span asp-validation-for="FriendIM.Quotes[i].EditedAuthor" class="text-danger"></span>
+
                                 </div>
                             </div>
                             <div class="col-md-2 themed-grid-col">

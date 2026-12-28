@@ -15,6 +15,7 @@ public class FriendIM : InputModel
     public string LastName { get; set; }
 
     [Required(ErrorMessage = "A friend must have an email address.")]
+    [EmailAddress(ErrorMessage = "Must be a valid email address.")]
     public string Email { get; set; }
 
     public DateTime? Birthday { get; set; }
@@ -30,6 +31,7 @@ public class FriendIM : InputModel
     public string EditedLastName { get; set; }
 
     [Required(ErrorMessage = "A friend must have an email address.")]
+    [EmailAddress]
     public string EditedEmail { get; set; }
 
     public PetIM NewPet { get; set; } = new();
